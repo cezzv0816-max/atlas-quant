@@ -291,6 +291,53 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 24px 80px; }
   border: 1px solid rgba(235, 209, 151, 0.35); box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
 }
 
+/* Checkout Modal */
+.ck-mask {
+  position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(3, 6, 12, 0.84); backdrop-filter: blur(14px);
+}
+.ck-mask.open { display: flex; }
+.ck-modal {
+  width: 100%; max-width: 520px; border-radius: 20px; padding: 24px;
+  background: linear-gradient(180deg, rgba(18, 26, 44, 0.96), rgba(10, 15, 26, 0.98));
+  border: 1px solid rgba(235, 209, 151, 0.35);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.ck-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.ck-head h3 { margin: 0; font-size: 19px; color: #fff; }
+.ck-close {
+  border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05); color: var(--muted);
+  width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 16px; line-height: 1;
+}
+.ck-close:hover { color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+.ck-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 14px; border-radius: 12px; margin-bottom: 16px;
+  background: rgba(235, 209, 151, 0.09); border: 1px solid rgba(235, 209, 151, 0.28);
+}
+.ck-summary b { color: var(--gold); font-size: 15px; }
+.ck-summary span { font-family: var(--mono); font-size: 20px; font-weight: 800; color: #fff; }
+.ck-block {
+  padding: 14px; border-radius: 14px; background: rgba(6, 10, 18, 0.72);
+  border: 1px solid var(--border); margin-bottom: 12px;
+}
+.ck-lbl { font-size: 12px; color: var(--teal); font-weight: 700; letter-spacing: .3px; margin-bottom: 6px; }
+.ck-net { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.ck-code-row { display: flex; align-items: center; gap: 8px; }
+.ck-code {
+  flex: 1; padding: 9px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08); font-family: var(--mono); font-size: 12px;
+  color: #f3f7ff; word-break: break-all;
+}
+.ck-copy {
+  flex-shrink: 0; padding: 9px 12px; border-radius: 8px; border: 1px solid rgba(124, 224, 195, 0.4);
+  background: rgba(124, 224, 195, 0.14); color: var(--teal); font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.ck-copy:hover { background: rgba(124, 224, 195, 0.24); }
+.ck-note { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.ck-actions { display: flex; gap: 10px; margin-top: 14px; }
+.ck-toast { min-height: 18px; margin-top: 8px; font-size: 12px; color: var(--teal); text-align: center; }
+
 .site-footer {
   border-top: 1px solid var(--border); padding: 30px 24px; text-align: center;
   background: rgba(4, 7, 13, 0.9); color: var(--muted); font-size: 12.5px;

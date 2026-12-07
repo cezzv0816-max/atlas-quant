@@ -237,6 +237,39 @@
   <img id="lb-img" src="" alt="Preview" />
 </div>
 
+<div class="ck-mask" id="ck-mask" role="dialog" aria-modal="true" aria-labelledby="ck-title">
+  <div class="ck-modal">
+    <div class="ck-head">
+      <h3 id="ck-title" data-i18n="ck_title">获取正版自托管授权</h3>
+      <button type="button" class="ck-close" id="ck-close" aria-label="Close">×</button>
+    </div>
+    <div class="ck-summary">
+      <b id="ck-tier-name">Macro 宏观情报版</b>
+      <span id="ck-tier-price">$349 USDT</span>
+    </div>
+    <div class="ck-block">
+      <div class="ck-lbl" data-i18n="ck_s1">步骤 1 · USDT 链上直付（独立 Web3 收款钱包）</div>
+      <div class="ck-net" data-i18n="ck_net">支持网络：Arbitrum One / BNB Smart Chain (BEP20) / Ethereum (ERC20) · 仅转 USDT</div>
+      <div class="ck-code-row">
+        <div class="ck-code" id="ck-usdt-addr" translate="no">0x0EE6Ce78e3f0e99b455D8050CC3a66D3C96e2ABB</div>
+        <button type="button" class="ck-copy" id="ck-copy-addr" data-i18n="ck_copy">复制</button>
+      </div>
+    </div>
+    <div class="ck-block">
+      <div class="ck-lbl" data-i18n="ck_s2">步骤 2 · 发送交易哈希 (TxID) 获取安装包与激活码</div>
+      <div class="ck-code-row">
+        <div class="ck-code" id="ck-email-addr" translate="no">838867034@qq.com</div>
+        <button type="button" class="ck-copy" id="ck-copy-email" data-i18n="ck_copy">复制</button>
+      </div>
+      <p class="ck-note" data-i18n="ck_note">转账后将「版本 + 交易哈希 (TxID) + 可选本机指纹」发至上方邮箱，确认到账后立刻交付商业完整包 + RSA-2048 双设备授权码 + 中英双语 PDF 手册。</p>
+    </div>
+    <div class="ck-actions">
+      <a class="btn-primary full" id="ck-mailto" href="mailto:838867034@qq.com" data-i18n="ck_mailto">一键打开邮件发送凭证 →</a>
+    </div>
+    <div class="ck-toast" id="ck-toast"></div>
+  </div>
+</div>
+
 <footer class="site-footer">
   <p data-i18n-html="disclaimer"><strong>免责声明：</strong>本工具仅用于行情数据可视化与风控辅助观测，不构成任何投资或财务建议。所有交易行为均由用户自有账户执行，风险自担。</p>
   <small translate="no">© 2026 Atlas Quant Console · Self-Hosted Market Intelligence &amp; Risk Visualization</small>
@@ -305,6 +338,15 @@
       r8: '私有托管 TG / Discord 实时情报机器人', r8_o: '仅基础脚本',
       r9: '4h EMA200 均线缠绕状态引擎 & 多账户只读聚合',
       r10: '白标去品牌（定制品牌名 / Logo / 页脚）& 1 对 1 远程部署',
+      ck_title: '获取正版自托管授权',
+      ck_s1: '步骤 1 · USDT 链上直付（独立 Web3 收款钱包）',
+      ck_net: '支持网络：Arbitrum One / BNB Smart Chain (BEP20) / Ethereum (ERC20) · 仅转 USDT',
+      ck_s2: '步骤 2 · 发送交易哈希 (TxID) 获取安装包与激活码',
+      ck_copy: '复制',
+      ck_note: '转账后将「版本 + 交易哈希 (TxID) + 可选本机指纹」发至上方邮箱，确认到账后立刻交付商业完整包 + RSA-2048 双设备授权码 + 中英双语 PDF 手册。',
+      ck_mailto: '一键打开邮件发送凭证 →',
+      ck_copied_addr: '已复制 USDT 收款地址，请确认使用 Arbitrum / BEP20 / ERC20 网络',
+      ck_copied_email: '已复制联系邮箱 838867034@qq.com',
       disclaimer: '<strong>免责声明：</strong>本工具仅用于行情数据可视化与风控辅助观测，不构成任何投资或财务建议。所有交易行为均由用户自有账户执行，风险自担。'
     },
     en: {
@@ -367,13 +409,24 @@
       r8: 'Private Self-Hosted TG / Discord Real-Time Intel Bot', r8_o: 'Basic script',
       r9: '4h EMA200 Entanglement Engine & Multi-Account Read-Only View',
       r10: 'White-Label Rebranding (Logo/Name/Footer) & 1-on-1 Setup',
+      ck_title: 'Purchase Self-Hosted License',
+      ck_s1: 'Step 1 · Pay via USDT (Dedicated Web3 Wallet)',
+      ck_net: 'Networks: Arbitrum One / BNB Smart Chain (BEP20) / Ethereum (ERC20) · USDT Only',
+      ck_s2: 'Step 2 · Email Your TxID for Instant Delivery',
+      ck_copy: 'Copy',
+      ck_note: 'Send your selected edition + TxID (+ optional Machine ID) to the email above. Upon confirmation you receive the commercial bundle + RSA-2048 license key (2 devices) + bilingual PDF guide.',
+      ck_mailto: 'Open Pre-Filled Email →',
+      ck_copied_addr: 'USDT address copied — please send on Arbitrum / BEP20 / ERC20',
+      ck_copied_email: 'Email copied: 838867034@qq.com',
       disclaimer: '<strong>Disclaimer:</strong> This tool is for informational and data visualization purposes only. It does not constitute financial advice. All trades are executed by the user\'s own API. Trade at your own risk.'
     }
   };
 
+  var curLang = 'zh';
   function applyLang(lang) {
-    var d = DICT[lang] || DICT.zh;
-    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+    curLang = lang === 'en' ? 'en' : 'zh';
+    var d = DICT[curLang] || DICT.zh;
+    document.documentElement.lang = curLang === 'en' ? 'en' : 'zh-CN';
     document.title = d.title;
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var k = el.getAttribute('data-i18n');
@@ -384,9 +437,9 @@
       if (d[k] != null) el.innerHTML = d[k];
     });
     document.querySelectorAll('.lang-btn').forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      b.classList.toggle('active', b.getAttribute('data-lang') === curLang);
     });
-    try { localStorage.setItem('atlas_landing_lang', lang); } catch (e) {}
+    try { localStorage.setItem('atlas_landing_lang', curLang); } catch (e) {}
   }
 
   document.querySelectorAll('.lang-btn').forEach(function (b) {
@@ -401,6 +454,45 @@
     });
   });
   lb.addEventListener('click', function () { lb.classList.remove('open'); });
+
+  var TIERS = {
+    pro: { zh: 'Pro 专业终端', en: 'Pro Terminal', price: '$199 USDT' },
+    macro: { zh: 'Macro 宏观情报版', en: 'Macro Intelligence', price: '$349 USDT' },
+    whitelabel: { zh: 'White-Label 白标版', en: 'White-Label Edition', price: '$999 USDT' }
+  };
+  var ckMask = document.getElementById('ck-mask');
+  var ckToast = document.getElementById('ck-toast');
+  function openCheckout(tierKey) {
+    var t = TIERS[tierKey] || TIERS.macro;
+    var name = curLang === 'en' ? t.en : t.zh;
+    document.getElementById('ck-tier-name').textContent = name;
+    document.getElementById('ck-tier-price').textContent = t.price;
+    var subj = encodeURIComponent('[Atlas Quant License] ' + t.en + ' (' + t.price + ')');
+    var body = encodeURIComponent(
+      curLang === 'en'
+        ? 'Edition: ' + t.en + ' (' + t.price + ')\nNetwork (Arbitrum / BEP20 / ERC20): \nTxID: \nMachine ID (optional): \n'
+        : '购买版本：' + t.zh + '（' + t.price + '）\n转账网络（Arbitrum / BEP20 / ERC20）：\n交易哈希 (TxID)：\n本机硬件指纹（可选）：\n'
+    );
+    document.getElementById('ck-mailto').href = 'mailto:838867034@qq.com?subject=' + subj + '&body=' + body;
+    ckToast.textContent = '';
+    ckMask.classList.add('open');
+  }
+  document.querySelectorAll('[data-checkout-tier]').forEach(function (btn) {
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      openCheckout(btn.getAttribute('data-checkout-tier'));
+    });
+  });
+  document.getElementById('ck-close').addEventListener('click', function () { ckMask.classList.remove('open'); });
+  ckMask.addEventListener('click', function (ev) { if (ev.target === ckMask) ckMask.classList.remove('open'); });
+  document.getElementById('ck-copy-addr').addEventListener('click', function () {
+    if (navigator.clipboard) navigator.clipboard.writeText('0x0EE6Ce78e3f0e99b455D8050CC3a66D3C96e2ABB');
+    ckToast.textContent = (DICT[curLang] || DICT.zh).ck_copied_addr;
+  });
+  document.getElementById('ck-copy-email').addEventListener('click', function () {
+    if (navigator.clipboard) navigator.clipboard.writeText('838867034@qq.com');
+    ckToast.textContent = (DICT[curLang] || DICT.zh).ck_copied_email;
+  });
 
   var saved = null;
   try { saved = localStorage.getItem('atlas_landing_lang'); } catch (e) {}
