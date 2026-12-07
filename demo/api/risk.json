@@ -1,0 +1,1 @@
+{"schema": "atlas_risk_config_v1", "max_loss_per_trade_pct": 1.0, "max_total_leverage": 3.0, "max_open_positions": 5, "max_sector_positions": 2, "news_veto_enabled": true, "fomc_blackout_enabled": true, "fomc_blackout_hours": 4, "earnings_guard_enabled": true, "updated_at": null}

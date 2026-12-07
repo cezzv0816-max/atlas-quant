@@ -11,6 +11,11 @@
   <img src="web/media/preview-portal.png" alt="Atlas Spatial Command Portal" width="100%" />
 </p>
 
+
+> **Live Website & Interactive Demo | 在线官网与实时互动演示**：  
+> https://cezzv0816-max.github.io/atlas-quant/  
+> Interactive Console Demo：https://cezzv0816-max.github.io/atlas-quant/demo/#console
+
 ---
 
 ## Highlights | 核心亮点
