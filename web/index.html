@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<link rel="icon" type="image/png" sizes="64x64" href="/media/atlas-avatar-64.png?v=4.6.3" />
+<link rel="apple-touch-icon" sizes="180x180" href="/media/atlas-avatar-180.png?v=4.6.3" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Atlas Terminal — Multi-Asset Intelligence & Risk Console</title>
+<link rel="stylesheet" href="/style.css?v=4.7.9" />
+<link rel="stylesheet" href="/terminal.css?v=4.8.0" />
+</head>
+<body>
+<script src="/boot-v46.js"></script>
+<div class="wallpaper" id="wallpaper">
+  <video class="main-wp-video" id="main-vid-a" src="/media/console-wallpaper-seaside.mp4" poster="/media/console-poster.jpg" muted playsinline webkit-playsinline preload="none"></video>
+  <video class="main-wp-video" id="main-vid-b" src="/media/console-wallpaper-seaside.mp4" poster="/media/console-poster.jpg" muted playsinline webkit-playsinline preload="none"></video>
+</div>
+<div class="warp-veil" id="warp-veil"></div>
+
+<section class="view active view-portal-active" id="view-portal">
+  <div class="portal-stage" id="portal-stage">
+    <video class="portal-video" id="wp-vid-a" src="/media/portal-wallpaper-anime.mp4?v=hd1" poster="/media/portal-poster.jpg?v=hd1" muted playsinline webkit-playsinline preload="none"></video>
+    <video class="portal-video" id="wp-vid-b" src="/media/portal-wallpaper-anime.mp4?v=hd1" poster="/media/portal-poster.jpg?v=hd1" muted playsinline webkit-playsinline preload="none"></video>
+    <svg class="portal-svg" id="portal-svg"></svg>
+    <svg class="portal-fan-svg" id="portal-fan-svg"></svg>
+    <div class="portal-fan-bar" id="portal-fan-bar" hidden></div>
+    <div class="portal-focus-card glass" id="portal-focus-card" hidden>
+      <strong id="pfc-title">—</strong>
+      <small id="pfc-sub">—</small>
+      <span id="pfc-meta">—</span>
+    </div>
+    <div class="portal-fan-host" id="portal-fan-host"></div>
+    <aside class="portal-detail glass" id="portal-detail" hidden>
+      <div class="pd-head"><b id="pd-sym">—</b><em id="pd-name">—</em><button class="pd-close" data-on="closeBranch" aria-label="收起详情">×</button></div>
+      <div class="pd-body" id="pd-body"></div>
+      <div class="pd-foot"><button class="pd-enter" id="pd-enter" data-on="fanEnter">进入主控制台查看 K 线 →</button></div>
+    </aside>
+
+    <div class="portal-top-brand" data-on="enterConsole|main" title="进入主控制台">
+      <img src="/media/atlas-avatar-512.png" alt="Atlas" />
+      <div><strong>ATLAS</strong><small id="portal-version">读取中</small></div>
+    </div>
+
+    <div class="orb-mesh-actor" id="orb-core" data-on="orbClick" title="返回引导首页">
+      <video src="/media/orb.mp4" autoplay loop muted playsinline webkit-playsinline></video>
+    </div>
+    <div class="orb-fire-actor" id="orb-fire">
+      <video src="/media/orb.mp4" autoplay loop muted playsinline webkit-playsinline></video>
+    </div>
+    <div class="orb-caption" id="orb-caption">ATLAS</div>
+
+    <div class="jelly-actor" id="jn-0" data-on="toggleBranch|CONTRACTS"><video src="/media/jellyfish.mp4" poster="/media/jellyfish.jpg" autoplay loop muted playsinline webkit-playsinline></video></div>
+    <div class="jelly-label" id="jl-0" data-on="toggleBranch|CONTRACTS"><strong id="jl-0-t">合约星图 · —</strong><span id="jl-0-s">读取中</span></div>
+
+    <div class="jelly-actor" id="jn-1" data-on="toggleBranch|NEWS"><video src="/media/jellyfish.mp4" poster="/media/jellyfish.jpg" autoplay loop muted playsinline webkit-playsinline></video></div>
+    <div class="jelly-label" id="jl-1" data-on="toggleBranch|NEWS"><strong id="jl-1-t">新闻 &amp; 催化</strong><span id="jl-1-s">读取中</span></div>
+
+    <div class="jelly-actor" id="jn-2" data-on="toggleBranch|RUNTIME"><video src="/media/jellyfish.mp4" poster="/media/jellyfish.jpg" autoplay loop muted playsinline webkit-playsinline></video></div>
+    <div class="jelly-label" id="jl-2" data-on="toggleBranch|RUNTIME"><strong id="jl-2-t">运行态 &amp; 4核</strong><span id="jl-2-s">读取中</span></div>
+
+    <div class="jelly-actor" id="jn-3" data-on="toggleBranch|SCHEDULE"><video src="/media/jellyfish.mp4" poster="/media/jellyfish.jpg" autoplay loop muted playsinline webkit-playsinline></video></div>
+    <div class="jelly-label" id="jl-3" data-on="toggleBranch|SCHEDULE"><strong id="jl-3-t">财报 &amp; 日程</strong><span id="jl-3-s">读取中</span></div>
+
+    <div class="jelly-actor" id="jn-4" data-on="toggleBranch|ACCOUNT"><video src="/media/jellyfish.mp4" poster="/media/jellyfish.jpg" autoplay loop muted playsinline webkit-playsinline></video></div>
+    <div class="jelly-label" id="jl-4" data-on="toggleBranch|ACCOUNT"><strong id="jl-4-t">— USDT</strong><span id="jl-4-s">读取中</span></div>
+
+    <div class="jelly-branch" id="jelly-branch" hidden>
+      <div class="jb-connector" id="jb-connector"></div>
+      <div class="jb-card glass" id="jb-card">
+        <div class="jb-head">
+          <strong id="jb-title">子分支</strong>
+          <button class="jb-close" data-on="closeBranch" aria-label="收起子分支">×</button>
+        </div>
+        <div class="jb-body" id="jb-body"></div>
+        <div class="jb-foot" id="jb-foot"></div>
+      </div>
+    </div>
+
+    <div class="portal-bottom-bar">
+      <button class="portal-enter" data-on="enterConsole|main">进入主控制台 →</button>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-app">
+  <div class="app-shell">
+    <header class="glass tilt top-ribbon stagger-1">
+      <div class="brand" data-on="backToPortal" title="返回水母星穹门户">
+        <img class="brand-avatar" src="/media/atlas-avatar-512.png" alt="Atlas" />
+        <div>
+          <h1><span id="brand-name">ATLAS TERMINAL</span> <span class="brand-v4" id="brand-badge">DEMO</span></h1>
+          <small id="brand-sub">全景观测台 · 读取中</small>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="nav-tabs">
+        <button class="nav-tab portal-btn" data-on="backToPortal">✦ 引导页</button>
+        <button class="nav-tab active" data-sub="main">主控制台</button>
+        <button class="nav-tab" data-sub="settings">设置与授权</button>
+      </nav>
+
+      <div class="prox-strip" id="prox-strip"></div>
+
+      <div class="live-clock" id="live-clock" data-on="openAlertsTab" title="点击查看系统告警与自愈记录">
+        <span class="status-tag" id="top-health-pill"><span class="pulse-dot long" id="top-health-dot"></span><span id="top-health-txt">读取中</span></span>
+        <small id="live-clock-sub">读取中</small>
+      </div>
+    </header>
+
+    <div class="subpage active" id="sub-main">
+      <section class="kpi-row stagger-2" id="kpi-row">
+        <div class="glass tilt kpi-card" data-on="openAlertsTab">
+          <div class="kpi-head"><span>引擎与自愈状态</span><span class="badge" id="kpi-alert-badge">读取中</span></div>
+          <div class="kpi-val" id="kpi-alert-val">读取中</div>
+          <div class="kpi-foot"><span id="kpi-alert-foot-l">MainPID —</span><span id="kpi-alert-foot-r">未决 —</span></div>
+        </div>
+        <div class="glass tilt kpi-card" id="kpi-account" data-on="pickSym|BTC">
+          <div class="kpi-head"><span>账户净值与实盘持仓</span><span class="badge" id="kpi-acct-badge">读取中</span></div>
+          <div class="kpi-val" id="kpi-acct-val">读取中</div>
+          <div class="kpi-foot"><span id="kpi-acct-foot-l">持仓 —</span><span id="kpi-acct-foot-r">止损 —</span></div>
+        </div>
+        <div class="glass tilt kpi-card">
+          <div class="kpi-head"><span id="kpi-stage-title">全盘合约态势分流</span><span class="badge gold" id="kpi-stage-badge">— / —</span></div>
+          <div class="kpi-val kpi-val-sm" id="kpi-stage-val">读取中</div>
+          <div class="kpi-foot"><span id="kpi-stage-foot-l">4h EMA200 顺势门禁</span><span>15m 越带触发</span></div>
+        </div>
+        <div class="glass tilt kpi-card">
+          <div class="kpi-head"><span>新闻催化门禁</span><span class="badge" id="kpi-news-badge">读取中</span></div>
+          <div class="kpi-val kpi-val-sm" id="kpi-news-val">读取中</div>
+          <div class="kpi-foot"><span id="kpi-news-foot-l">—</span><span>股票保护 / 商品豁免</span></div>
+        </div>
+        <div class="glass tilt kpi-card">
+          <div class="kpi-head"><span>财报窗口保护</span><span class="badge ice" id="kpi-earn-badge">±24h</span></div>
+          <div class="kpi-val kpi-val-sm" id="kpi-earn-val">读取中</div>
+          <div class="kpi-foot"><span id="kpi-earn-foot-l">—</span><span id="kpi-earn-foot-r">目录 —</span></div>
+        </div>
+      </section>
+
+      <section class="main-grid stagger-3">
+        <aside class="glass sidebar">
+          <div class="sb-head">
+            <span>合约实时列表</span>
+            <span class="sb-count" id="sb-count">— / —</span>
+          </div>
+          <div class="sb-pills" id="sb-pills">
+            <button class="sb-pill active" data-flt="all">全部 —</button>
+            <button class="sb-pill" data-flt="WATCH_LONG">盯多 —</button>
+            <button class="sb-pill" data-flt="WATCH_SHORT">盯空 —</button>
+            <button class="sb-pill" data-flt="EMA200_BLOCKED">逆滤 —</button>
+            <button class="sb-pill" data-flt="STANDBY">恐慌 —</button>
+          </div>
+          <div class="sb-list" id="sb-list"></div>
+        </aside>
+
+        <div class="center-col">
+          <div class="kline-tier">
+            <article class="glass chart-card">
+              <div class="chart-top">
+                <div class="chart-title">
+                  <h2><span id="c-title">—</span> <span class="stage-tag st-long" id="c-stage-badge">读取中</span></h2>
+                  <p id="c-subtitle">读取中</p>
+                </div>
+                <div class="chart-controls">
+                  <button class="tf-btn" data-tf="5m">5m</button>
+                  <button class="tf-btn active" data-tf="15m">15m</button>
+                  <button class="tf-btn" data-tf="1h">1h</button>
+                  <button class="tf-btn" data-tf="4h">4h</button>
+                  <button class="tf-btn active" id="btn-band">通道</button>
+                  <button class="tf-btn active" id="btn-ema200">EMA200</button>
+                </div>
+              </div>
+              <div class="ohlc-bar">
+                <span id="ohlc-readout">悬停 K 线查 OHLC · 箱体触发轨与 4h EMA200</span>
+                <span class="gold">┄ EMA200 · ┄ 触发轨</span>
+              </div>
+              <div class="canvas-wrap"><canvas id="kline-canvas"></canvas><div class="canvas-empty" id="kline-empty" hidden>暂无可用 K 线 · 实时序列未观测</div></div>
+            </article>
+
+            <article class="glass chart-card">
+              <div class="chart-top">
+                <div class="chart-title">
+                  <h2><span id="idx-title">— 基准指数</span> <span class="badge ice" id="idx-chg">—</span></h2>
+                  <p id="idx-sub">大盘风向与恐慌回归基准对照</p>
+                </div>
+                <div class="chart-controls" id="idx-tabs">
+                  <button class="tf-btn active" data-idx="QQQ">QQQ</button>
+                  <button class="tf-btn" data-idx="SPY">SPY</button>
+                  <button class="tf-btn" data-idx="BTC">BTC</button>
+                </div>
+              </div>
+              <div class="ohlc-bar">
+                <span id="idx-ohlc">读取中</span>
+                <span class="ice">┄ 基准均线</span>
+              </div>
+              <div class="canvas-wrap"><canvas id="idx-canvas"></canvas><div class="canvas-empty" id="idx-empty" hidden>暂无基准序列 · 未观测</div></div>
+            </article>
+          </div>
+
+          <div class="runtime-tier">
+            <article class="glass tilt vis-card">
+              <div class="sec-head">
+                <h3>程序运行态总览（心跳与准入漏斗）</h3>
+                <span class="badge" id="rt-health-badge">读取中</span>
+              </div>
+              <div class="rt-body">
+                <div class="spark-box">
+                  <div class="spark-head">
+                    <span>近 24 轮扫描耗时</span>
+                    <b class="teal" id="rt-latency">读取中</b>
+                    <span class="badge gold" id="hm-comm" title="手续费/符号配置覆盖">手续费 —</span>
+                  </div>
+                  <div class="canvas-wrap"><canvas id="heartbeat-canvas"></canvas></div>
+                </div>
+                <div class="funnel-list" id="funnel-list"></div>
+                <div class="host-grid" id="host-grid">
+                  <div class="host-cell">
+                    <span class="host-k">交易主进程</span>
+                    <b class="host-v" id="hm-owner">—</b>
+                    <small id="hm-owner-sub">PID —</small>
+                  </div>
+                  <div class="host-cell">
+                    <span class="host-k">研究子进程</span>
+                    <b class="host-v" id="hm-worker">—</b>
+                    <small id="hm-worker-sub">空闲</small>
+                  </div>
+                  <div class="host-cell host-cores">
+                    <span class="host-k">4 核负载 · 总 <b id="hm-total">—</b></span>
+                    <div class="core-bars" id="hm-cores"></div>
+                  </div>
+                  <div class="host-cell">
+                    <span class="host-k">服务器内存</span>
+                    <b class="host-v" id="hm-mem">—</b>
+                    <small id="hm-mem-sub">—</small>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass tilt vis-card">
+              <div class="sec-head">
+                <h3>全盘态势分布 &amp; 近触发距突破排行</h3>
+                <span class="badge gold">点击行直切 K 线</span>
+              </div>
+              <div class="donut-body">
+                <div class="donut-wrap">
+                  <svg viewBox="0 0 100 100" width="106" height="106" id="donut-svg">
+                    <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+                  </svg>
+                  <div class="donut-center"><b id="donut-total">—</b></div>
+                  <div class="donut-foot-line" id="donut-foot">—</div>
+                </div>
+                <div class="prox-bars" id="prox-bars"></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="intel-tier">
+            <article class="glass news-headline-span" id="news-headline-span"></article>
+
+            <article class="glass intel-card">
+              <div class="sec-head">
+                <h3>新闻与催化门禁 <span class="badge" id="news-sync-tag">联动 —</span></h3>
+                <div class="mini-tabs" id="news-scope-tabs">
+                  <button class="mini-tab active" data-ns="all">全盘 —</button>
+                  <button class="mini-tab" data-ns="sym">仅看当前合约</button>
+                </div>
+              </div>
+              <div class="intel-list scroll-thin" id="merged-news-list"></div>
+            </article>
+
+            <article class="glass intel-card">
+              <div class="sec-head">
+                <h3 id="right-intel-title">系统告警与自愈轨迹</h3>
+                <div class="mini-tabs" id="earn-trail-tabs">
+                  <button class="mini-tab active" data-et="trail">决策</button>
+                  <button class="mini-tab" data-et="alerts">告警</button>
+                  <button class="mini-tab" data-et="earnings">财报</button>
+                  <button class="mini-tab" data-et="pnl">盈亏</button>
+                </div>
+                <button type="button" class="mini-tab alert-toggle" id="alert-resolved-toggle" data-on="toggleResolved" hidden>显示已恢复 (0)</button>
+              </div>
+              <div class="intel-list scroll-thin" id="merged-earn-list"></div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="glass right-panel">
+          <div class="sec-head">
+            <h3>合约参数与准入链</h3>
+            <span class="badge" id="p-risk-badge">风险池 —</span>
+          </div>
+
+          <div class="ema-banner" id="ema-banner">
+            <div class="ema-banner-main">
+              <strong id="ema-banner-title">读取中</strong>
+              <small id="ema-banner-sub"></small>
+            </div>
+            <button type="button" class="btn-close-pos" id="btn-close-pos" data-on="openCloseModal" hidden>手动平仓</button>
+          </div>
+
+          <div class="kv-list" id="p-kv-list"></div>
+
+          <div class="gate-box" id="p-gates"></div>
+
+          <div class="contract-intel" id="contract-intel"></div>
+
+          <div class="schedule-box">
+            <div class="sec-head">
+              <h3>即将到来的日程</h3>
+              <span class="badge ice">财报 · 日程</span>
+            </div>
+            <div class="sched-list scroll-thin" id="sched-list"></div>
+          </div>
+        </aside>
+      </section>
+      <section class="analytics-tier bento-3col stagger-4" id="analytics-tier">
+        <!-- Col 1: Market Regime + 2x3 Hard Metrics -->
+        <article class="glass bento-col bento-metrics">
+          <div class="sec-head">
+            <h3>市场态势 &amp; 策略硬指标</h3>
+            <span class="regime-badge" id="regime-mode-badge">监测中</span>
+          </div>
+          <div class="regime-compact" id="market-regime-bar">
+            <p class="regime-line" id="regime-summary-text">正在扫描 26 标的 4h EMA200 纠缠态…</p>
+            <div class="regime-chips" id="regime-entangled-chips"></div>
+          </div>
+          <div class="strat-kpi-2x3" id="strat-kpi-grid">
+            <div class="sk-cell"><span>累计收益率</span><b id="sk-cum">—</b><small id="sk-cum-sub">全历史平仓</small></div>
+            <div class="sk-cell"><span>最大回撤</span><b id="sk-dd">—</b><small>峰值回撤</small></div>
+            <div class="sk-cell"><span>胜率</span><b id="sk-wr">—</b><small id="sk-wr-sub">已平仓 —</small></div>
+            <div class="sk-cell"><span>盈亏比 / PF</span><b id="sk-rr">—</b><small id="sk-pf-sub">PF —</small></div>
+            <div class="sk-cell"><span>手续费成本</span><b id="sk-fee">—</b><small>占初始本金</small></div>
+            <div class="sk-cell"><span>预期管理</span><b id="sk-exp">—</b><small id="sk-exp-sub">捕获 / 试错</small></div>
+          </div>
+        </article>
+
+        <!-- Col 2: Unified Dual-Pane Chart (Top: % Equity Curve, Bottom: Synchronized % PnL Bars) -->
+        <article class="glass bento-col bento-chart">
+          <div class="sec-head">
+            <h3>资金曲线（%）&amp; 单笔点数同步图</h3>
+            <span class="badge ice" id="eq-curve-badge">0.00% 起步 · 纯比例</span>
+          </div>
+          <div class="chart-readout-bar" id="eq-readout">
+            <span id="strat-summary-badge">悬停图表查看单笔点数、累计曲线与预期标签</span>
+            <span class="legend-dots"><i class="ld teal"></i>单边捕获 <i class="ld ice"></i>波段小盈 <i class="ld coral"></i>试错成本</span>
+          </div>
+          <div class="dual-canvas-wrap">
+            <canvas id="equity-curve-canvas"></canvas>
+            <div class="canvas-empty" id="eq-empty" hidden>暂无平仓复盘曲线</div>
+          </div>
+        </article>
+
+        <!-- Col 3: Historical Trade Review Feed (Expectation Management + Historical News) -->
+        <article class="glass bento-col bento-feed">
+          <div class="sec-head">
+            <h3>历史盈亏复盘流水</h3>
+            <div class="mini-tabs" id="pnl-filter-tabs">
+              <button type="button" class="mini-tab active" data-pf="all">全部</button>
+              <button type="button" class="mini-tab" data-pf="TREND_CAPTURED">单边捕获</button>
+              <button type="button" class="mini-tab" data-pf="TRIAL_COST">试错成本</button>
+            </div>
+          </div>
+          <div class="pnl-review-list scroll-thin" id="pnl-review-list"></div>
+        </article>
+      </section>
+    </div>
+
+
+    <div class="subpage" id="sub-settings">
+      <section class="settings-grid stagger-2">
+        <article class="glass set-card">
+          <div class="sec-head">
+            <h3>正版授权与机器码绑定（离线证书 / 云端发卡 / Creem）</h3>
+            <span class="badge gold" id="lic-tier-badge">DEMO</span>
+          </div>
+          <div class="set-kv">
+            <span>本机硬件指纹</span><b class="mono" id="lic-machine-id">—</b>
+          </div>
+          <div class="set-kv">
+            <span>授权状态 / 离线宽限</span><b id="lic-status-txt">读取中…</b>
+          </div>
+          <div class="set-form-row">
+            <input type="text" class="set-input" id="lic-key-input" placeholder="输入 AT1-离线证书 / ATO-云端自动绑定码 / Creem Key" autocomplete="off" />
+            <button type="button" class="set-btn primary" id="btn-lic-activate">激活绑定</button>
+            <button type="button" class="set-btn" id="btn-lic-deactivate">解绑迁移</button>
+          </div>
+          <p class="set-msg" id="lic-msg"></p>
+        </article>
+
+        <article class="glass set-card">
+          <div class="sec-head">
+            <h3>风控参数微调面板（立即生效）</h3>
+            <span class="badge teal" id="risk-save-badge">已同步</span>
+          </div>
+          <div class="risk-form-grid">
+            <label class="rf-item"><span>单笔最大亏损 (%)</span><input type="number" step="0.1" min="0.2" max="5" class="set-input" id="rf-max-loss" value="1.0" /></label>
+            <label class="rf-item"><span>总杠杆上限 (x)</span><input type="number" step="0.5" min="1" max="10" class="set-input" id="rf-max-lev" value="3.0" /></label>
+            <label class="rf-item"><span>最大同时持仓数</span><input type="number" step="1" min="1" max="10" class="set-input" id="rf-max-pos" value="5" /></label>
+            <label class="rf-item"><span>单板块持仓上限</span><input type="number" step="1" min="1" max="5" class="set-input" id="rf-max-sec" value="2" /></label>
+            <label class="rf-item"><span>FOMC 会前黑窗 (h)</span><input type="number" step="1" min="0" max="24" class="set-input" id="rf-fomc-h" value="4" /></label>
+            <label class="rf-item"><span>演示余额隐私遮罩</span><input type="checkbox" id="rf-demo-mask" checked /></label>
+          </div>
+          <div class="risk-toggles">
+            <label class="rt-chk"><input type="checkbox" id="rf-news-veto" checked /> <span>开启新闻催化避雷门禁</span></label>
+            <label class="rt-chk"><input type="checkbox" id="rf-fomc-on" checked /> <span>开启 FOMC 会议风控黑窗</span></label>
+            <label class="rt-chk"><input type="checkbox" id="rf-earn-on" checked /> <span>开启财报窗口 ±24h 避险</span></label>
+          </div>
+          <div class="set-form-row">
+            <button type="button" class="set-btn primary" id="btn-risk-save">保存风控参数</button>
+            <span class="set-msg" id="risk-msg"></span>
+          </div>
+        </article>
+
+        <article class="glass set-card set-card-wide">
+          <div class="sec-head">
+            <h3>独立加密 API 密钥保险箱（本地硬件密钥加密 · 只写不回显）</h3>
+            <span class="badge ice">强烈建议币安 API 仅开「只读权限」</span>
+          </div>
+          <div class="vault-grid">
+            <div class="vault-box" data-svc="binance">
+              <div class="vb-head"><b>币安期货 API（只读接入）</b><span class="badge" id="vb-st-binance">未配置</span></div>
+              <input type="password" class="set-input" id="v-binance-key" placeholder="Binance API Key（已存则留空保留）" autocomplete="new-password" />
+              <input type="password" class="set-input" id="v-binance-secret" placeholder="Binance API Secret（只写不回显）" autocomplete="new-password" />
+              <div class="vb-actions">
+                <button type="button" class="set-btn primary" data-vsave="binance">加密保存</button>
+                <button type="button" class="set-btn" data-vtest="binance">测试连通并查余额</button>
+              </div>
+              <small class="vb-msg" id="vb-msg-binance">未配置 · 顶部将显示 DEMO ACCOUNT</small>
+            </div>
+
+            <div class="vault-box" data-svc="ai">
+              <div class="vb-head"><b>AI 催化分析模型（DeepSeek / OpenAI）</b><span class="badge" id="vb-st-ai">未配置</span></div>
+              <input type="text" class="set-input" id="v-ai-url" placeholder="Base URL（默认 https://api.deepseek.com）" />
+              <input type="password" class="set-input" id="v-ai-key" placeholder="AI API Key（只写不回显）" autocomplete="new-password" />
+              <div class="vb-actions">
+                <button type="button" class="set-btn primary" data-vsave="ai">加密保存</button>
+                <button type="button" class="set-btn" data-vtest="ai">测试鉴权</button>
+              </div>
+              <small class="vb-msg" id="vb-msg-ai">未配置</small>
+            </div>
+
+            <div class="vault-box" data-svc="news">
+              <div class="vb-head"><b>新闻与宏观数据源接口</b><span class="badge" id="vb-st-news">未配置</span></div>
+              <input type="text" class="set-input" id="v-news-ep" placeholder="数据源 Endpoint / RSS 代理 URL" />
+              <input type="password" class="set-input" id="v-news-key" placeholder="News API Key（可选）" autocomplete="new-password" />
+              <div class="vb-actions">
+                <button type="button" class="set-btn primary" data-vsave="news">加密保存</button>
+                <button type="button" class="set-btn" data-vtest="news">核验就绪</button>
+              </div>
+              <small class="vb-msg" id="vb-msg-news">未配置</small>
+            </div>
+
+            <div class="vault-box" data-svc="notify">
+              <div class="vb-head"><b>推送通知（Telegram / Discord / 邮箱）</b><span class="badge" id="vb-st-notify">未配置</span></div>
+              <input type="password" class="set-input" id="v-notify-tg" placeholder="Telegram Bot Token 或 Discord Webhook URL" autocomplete="new-password" />
+              <input type="text" class="set-input" id="v-notify-smtp" placeholder="TG Chat ID 或 SMTP 服务器地址" />
+              <div class="vb-actions">
+                <button type="button" class="set-btn primary" data-vsave="notify">加密保存</button>
+                <button type="button" class="set-btn" data-vtest="notify">核验就绪</button>
+              </div>
+              <small class="vb-msg" id="vb-msg-notify">未配置</small>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <footer class="glass legal-footer" id="legal-disclaimer-footer" role="contentinfo">
+      <span class="legal-pill">DISCLAIMER</span>
+      <p id="legal-disclaimer-text">This tool is for informational and data visualization purposes only. It does not constitute financial advice. All trades are executed by the user's own API. Trade at your own risk.</p>
+    </footer>
+  </div>
+</section>
+
+  <div class="mc-mask" id="mc-mask" hidden>
+    <div class="mc-modal" role="dialog" aria-modal="true" aria-labelledby="mc-title">
+      <div class="mc-head">
+        <h3 id="mc-title">二次确认 · 手动平仓</h3>
+        <span class="badge coral">认证写接口</span>
+      </div>
+      <p class="mc-sub">经由本地控制台的一次性确认信箱提交，宿主执行后再回报回执；不会直接向交易所下单。</p>
+      <div class="mc-list" id="mc-list"></div>
+      <p class="mc-status" id="mc-status"></p>
+      <div class="mc-actions">
+        <button type="button" class="mc-cancel" data-on="closeCloseModal">取消</button>
+        <button type="button" class="mc-confirm" id="mc-confirm" data-on="submitClose" disabled>确认平仓</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mc-mask" id="ack-mask" hidden>
+    <div class="mc-modal" role="dialog" aria-modal="true" aria-labelledby="ack-title">
+      <div class="mc-head">
+        <h3 id="ack-title">Atlas Terminal · Usage Notice</h3>
+        <span class="badge gold">SELF-HOSTED DEMO</span>
+      </div>
+      <p class="mc-sub" id="ack-body">This tool is for informational and data visualization purposes only. It does not constitute financial advice. All trades are executed by the user's own API. Trade at your own risk.</p>
+      <label class="ack-check"><input type="checkbox" id="ack-checkbox" /> <span>I understand and agree to proceed in informational / demo visualization mode.</span></label>
+      <div class="mc-actions">
+        <button type="button" class="mc-confirm" id="ack-confirm" disabled>Continue to Terminal</button>
+      </div>
+    </div>
+  </div>
+<script src="/app.js?v=4.8.0" defer></script>
+</body>
+</html>
