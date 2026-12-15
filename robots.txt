@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cezzv0816-max.github.io/atlas-quant/sitemap.xml
