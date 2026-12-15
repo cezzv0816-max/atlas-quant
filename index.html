@@ -38,7 +38,35 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="./landing/landing.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Atlas Quant Console work with Freqtrade, Binance Futures, or custom Python / CCXT strategies?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. The open-source UI includes a strategy-agnostic JSON Adapter v1 (adapter/SCHEMA.md) so you can connect any Python, Freqtrade, CCXT, or Binance Futures bot locally in minutes without third-party cloud dependencies."}
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to upload my exchange API keys to a cloud server?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. Atlas Quant Console is 100% self-hosted on your own PC or VPS with zero cloud custody. Commercial editions only use read-only exchange API keys encrypted locally with hardware fingerprint binding."}
+    },
+    {
+      "@type": "Question",
+      "name": "Which markets and timeframes are supported?",
+      "acceptedAnswer": {"@type": "Answer", "text": "It supports an expandable multi-asset watchlist across Crypto (BTC, ETH, SOL), US Equities & AI Semiconductors (NVDA, TSLA, AAPL, AVGO, MU), Precious Metals (XAU, XAG), and Crude Oil/Gas (BZ, CL, NATGAS) with interactive 5m, 15m, 1h, and 4h candlestick charts."}
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the wallpaper or switch to a minimal dark trading theme?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can replace web/media/portal-poster.jpg or web/media/console-poster.jpg with any custom photo, MP4 video loop, or minimal obsidian dark background."}
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="./landing/landing.css?v=4.8.9" />
 </head>
 <body>
 <div class="bg-glow"></div>
@@ -264,6 +292,37 @@
       </table>
     </div>
   </section>
+
+  <section class="faq-section" id="faq">
+    <h2 data-i18n="faq_title">常见技术与部署问题（FAQ）</h2>
+    <p class="price-sub" data-i18n="faq_sub">关于私有化部署、Binance / Freqtrade / CCXT 接入、只读 API 安全与多资产风控的常见问题</p>
+    <div class="faq-grid">
+      <article class="faq-item">
+        <h3 data-i18n="fq1">支持接入 Freqtrade、Binance Futures 或自定义 Python / CCXT 策略吗？</h3>
+        <p data-i18n="fa1">支持。开源版内置策略无关的标准 JSON 适配器（adapter/SCHEMA.md），只需纯 Python 3.10+ 标准库即可将你的 Freqtrade、CCXT、币安合约或自研量化策略接入本地观测台，零第三方云端依赖。</p>
+      </article>
+      <article class="faq-item">
+        <h3 data-i18n="fq2">需要把交易所 API 密钥上传到任何云端服务器吗？</h3>
+        <p data-i18n="fa2">完全不需要。Atlas 100% 运行在你自己的电脑或私有 VPS 上，零云端托管。商业版仅需只读 API 权限（禁止交易/提现），并在本地通过硬件指纹加密落盘。</p>
+      </article>
+      <article class="faq-item">
+        <h3 data-i18n="fq3">支持哪些交易品种和 K 线周期？合约池可以自己扩充吗？</h3>
+        <p data-i18n="fa3">支持加密（BTC/ETH/SOL）、美股与 AI 半导体（NVDA/TSLA/AAPL/AVGO/MU）、贵金属（XAU/XAG）及原油天然气（BZ/CL/NATGAS）统一监控，内置 5m / 15m / 1h / 4h 互动 K 线与 4h EMA200 顺势过滤，合约池可自由增删扩展。</p>
+      </article>
+      <article class="faq-item">
+        <h3 data-i18n="fq4">不喜欢默认壁纸，可以换成极简纯黑或自定义图片/视频吗？</h3>
+        <p data-i18n="fa4">可以。直接替换 web/media/ 下的背景图或视频文件（支持 JPG/PNG/MP4），刷新浏览器即可切换为任意自定义壁纸或极简暗黑专业交易主题。</p>
+      </article>
+      <article class="faq-item">
+        <h3 data-i18n="fq5">开源免费版（$0）和 Pro / Macro 买断版的核心区别是什么？</h3>
+        <p data-i18n="fa5">开源版包含完整前端 UI、空间引导页、标准 JSON 适配器与基础脚本；Pro 版增加币安只读实盘采集、硬件加密保险箱、硬指标与纯比例曲线及一键启动包；Macro 版再叠加新闻催化避雷门禁、FOMC 黑窗、美股财报 ±24h 引擎与私有 TG/Discord 机器人。</p>
+      </article>
+      <article class="faq-item">
+        <h3 data-i18n="fq6">购买商业版后如何交付？支持哪些支付方式与设备数？</h3>
+        <p data-i18n="fa6">支持 USDT（Arbitrum / BEP20 / ERC20）链上直付，7×24 小时自动核验到账并邮件交付商业完整安装包、中英双语 PDF 部署手册与 RSA-2048 离线/云端双设备授权码。</p>
+      </article>
+    </div>
+  </section>
 </main>
 
 <div class="lb-mask" id="lb-mask" role="dialog" aria-modal="true">
@@ -380,6 +439,20 @@
       ck_mailto: '一键打开邮件发送凭证 →',
       ck_copied_addr: '已复制 USDT 收款地址，请确认使用 Arbitrum / BEP20 / ERC20 网络',
       ck_copied_email: '已复制联系邮箱 838867034@qq.com',
+      faq_title: '常见技术与部署问题（FAQ）',
+      faq_sub: '关于私有化部署、Binance / Freqtrade / CCXT 接入、只读 API 安全与多资产风控的常见问题',
+      fq1: '支持接入 Freqtrade、Binance Futures 或自定义 Python / CCXT 策略吗？',
+      fa1: '支持。开源版内置策略无关的标准 JSON 适配器（adapter/SCHEMA.md），只需纯 Python 3.10+ 标准库即可将你的 Freqtrade、CCXT、币安合约或自研量化策略接入本地观测台，零第三方云端依赖。',
+      fq2: '需要把交易所 API 密钥上传到任何云端服务器吗？',
+      fa2: '完全不需要。Atlas 100% 运行在你自己的电脑或私有 VPS 上，零云端托管。商业版仅需只读 API 权限（禁止交易/提现），并在本地通过硬件指纹加密落盘。',
+      fq3: '支持哪些交易品种和 K 线周期？合约池可以自己扩充吗？',
+      fa3: '支持加密（BTC/ETH/SOL）、美股与 AI 半导体（NVDA/TSLA/AAPL/AVGO/MU）、贵金属（XAU/XAG）及原油天然气（BZ/CL/NATGAS）统一监控，内置 5m / 15m / 1h / 4h 互动 K 线与 4h EMA200 顺势过滤，合约池可自由增删扩展。',
+      fq4: '不喜欢默认壁纸，可以换成极简纯黑或自定义图片/视频吗？',
+      fa4: '可以。直接替换 web/media/ 下的背景图或视频文件（支持 JPG/PNG/MP4），刷新浏览器即可切换为任意自定义壁纸或极简暗黑专业交易主题。',
+      fq5: '开源免费版（$0）和 Pro / Macro 买断版的核心区别是什么？',
+      fa5: '开源版包含完整前端 UI、空间引导页、标准 JSON 适配器与基础脚本；Pro 版增加币安只读实盘采集、硬件加密保险箱、硬指标与纯比例曲线及一键启动包；Macro 版再叠加新闻催化避雷门禁、FOMC 黑窗、美股财报 ±24h 引擎与私有 TG/Discord 机器人。',
+      fq6: '购买商业版后如何交付？支持哪些支付方式与设备数？',
+      fa6: '支持 USDT（Arbitrum / BEP20 / ERC20）链上直付，7×24 小时自动核验到账并邮件交付商业完整安装包、中英双语 PDF 部署手册与 RSA-2048 离线/云端双设备授权码。',
       disclaimer: '<strong>免责声明：</strong>本工具仅用于行情数据可视化与风控辅助观测，不构成任何投资或财务建议。所有交易行为均由用户自有账户执行，风险自担。'
     },
     en: {
@@ -451,6 +524,20 @@
       ck_mailto: 'Open Pre-Filled Email →',
       ck_copied_addr: 'USDT address copied — please send on Arbitrum / BEP20 / ERC20',
       ck_copied_email: 'Email copied: 838867034@qq.com',
+      faq_title: 'Technical & Deployment FAQ',
+      faq_sub: 'Common questions on self-hosting, Freqtrade / Binance Futures / CCXT integration, read-only API security, and licensing',
+      fq1: 'Does Atlas work with Freqtrade, Binance Futures, or custom Python / CCXT strategies?',
+      fa1: 'Yes. The open-source UI includes a strategy-agnostic JSON Adapter v1 (adapter/SCHEMA.md) powered purely by Python 3.10+ stdlib—connect Freqtrade, CCXT, Binance Futures, or any custom bot locally in minutes.',
+      fq2: 'Do I ever need to upload my exchange API keys to a cloud server?',
+      fa2: 'Never. Atlas runs 100% locally on your own machine or private VPS with zero cloud custody. Commercial editions only require read-only API keys encrypted on disk with your hardware fingerprint.',
+      fq3: 'Which markets and timeframes are supported? Can I expand the watchlist?',
+      fa3: 'Monitor Crypto (BTC/ETH/SOL), US Equities & AI Semiconductors (NVDA/TSLA/AAPL/AVGO/MU), Gold/Silver (XAU/XAG), and Oil/Gas (BZ/CL/NATGAS) on interactive 5m/15m/1h/4h charts with 4h EMA200 regime filtering. Watchlists are fully expandable.',
+      fq4: 'Can I swap the wallpaper or use a minimal dark trading theme?',
+      fa4: 'Yes. Simply replace the background image or MP4 video files in web/media/ and refresh to use any custom wallpaper or minimal obsidian dark trading theme.',
+      fq5: 'What is the difference between the $0 Open-Source edition and Pro / Macro?',
+      fa5: 'Open-Source includes the full spatial UI, JSON Adapter v1, and basic alert script. Pro adds the live read-only Binance Futures collector, encrypted API vault, hard metrics & % equity curve, and 1-click bundles. Macro adds the News Catalyst Veto Gate, FOMC/earnings blackout engine, and private TG/Discord bot.',
+      fq6: 'How are commercial licenses delivered after payment?',
+      fa6: 'Pay via USDT (Arbitrum / BEP20 / ERC20) and email your TxID. Our 24/7 automated issuer verifies on-chain and emails your commercial bundle, bilingual PDF guide, and RSA-2048 2-device license key.',
       disclaimer: '<strong>Disclaimer:</strong> This tool is for informational and data visualization purposes only. It does not constitute financial advice. All trades are executed by the user\'s own API. Trade at your own risk.'
     }
   };
