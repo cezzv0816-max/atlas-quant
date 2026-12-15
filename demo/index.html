@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="dark" />
 <title>Atlas Terminal — Multi-Asset Intelligence & Risk Console</title>
 <link rel="stylesheet" href="./style.css?v=4.7.9" />
-<link rel="stylesheet" href="./terminal.css?v=4.8.8" />
+<link rel="stylesheet" href="./terminal.css?v=4.8.9" />
 </head>
 <body>
 <script src="./static-fetch-shim.js?v=4.8.9"></script>
@@ -41,6 +41,12 @@
     <div class="portal-top-brand" data-on="enterConsole|main" title="进入主控制台">
       <img src="../web/media/atlas-avatar-512.png" alt="Atlas" />
       <div><strong>ATLAS</strong><small id="portal-version">读取中</small></div>
+    </div>
+
+    <div class="demo-guide-pill" id="demo-guide-pill" role="note">
+      <span class="dg-badge">互动引导</span>
+      <span>① 点击任意水母展开全息星图与详情 · ② 点击中央火核返回 · ③ 点左下角<b>「进入主控制台 →」</b>体验完整 K 线</span>
+      <button type="button" class="dg-close" onclick="this.parentElement.style.display='none'" aria-label="关闭提示">×</button>
     </div>
 
     <div class="orb-mesh-actor" id="orb-core" data-on="orbClick" title="返回引导首页">

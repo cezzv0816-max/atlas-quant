@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://cezzv0816-max.github.io/atlas-risk-cockpit/"><img src="https://img.shields.io/badge/Live%20Website-Open-2dd4bf?style=for-the-badge" alt="Live Website" /></a>
-  <a href="https://cezzv0816-max.github.io/atlas-risk-cockpit/demo/#console"><img src="https://img.shields.io/badge/Interactive%20Demo-Try%20Now-f59e0b?style=for-the-badge" alt="Interactive Demo" /></a>
+  <a href="https://cezzv0816-max.github.io/atlas-risk-cockpit/demo/"><img src="https://img.shields.io/badge/Interactive%20Demo-Try%20Now-f59e0b?style=for-the-badge" alt="Interactive Demo" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/Python-3.10%2B%20Stdlib-a78bfa?style=for-the-badge" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/Self--Hosted-Zero%20Cloud%20Custody-10b981?style=for-the-badge" alt="Self-Hosted" />
@@ -21,7 +21,7 @@
 
 > **Live Website & Interactive Demo | 在线官网与免安装互动演示**：  
 > - Official Site / 官网：[https://cezzv0816-max.github.io/atlas-risk-cockpit/](https://cezzv0816-max.github.io/atlas-risk-cockpit/)  
-> - Interactive Risk Console / 实机互动演示：[https://cezzv0816-max.github.io/atlas-risk-cockpit/demo/#console](https://cezzv0816-max.github.io/atlas-risk-cockpit/demo/#console)
+> - Interactive Risk Console / 实机互动演示：[https://cezzv0816-max.github.io/atlas-risk-cockpit/demo/](https://cezzv0816-max.github.io/atlas-risk-cockpit/demo/)
 
 ---
 

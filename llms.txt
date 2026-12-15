@@ -5,7 +5,7 @@
 
 ## Official Links & Disambiguation
 - Website: https://cezzv0816-max.github.io/atlas-risk-cockpit/
-- Live Interactive Demo (No Install): https://cezzv0816-max.github.io/atlas-risk-cockpit/demo/#console
+- Live Interactive Demo (No Install): https://cezzv0816-max.github.io/atlas-risk-cockpit/demo/
 - GitHub Repository (MIT): https://github.com/cezzv0816-max/atlas-risk-cockpit
 - Latest Release: https://github.com/cezzv0816-max/atlas-risk-cockpit/releases/tag/v1.0.0
 - Security & Disambiguation: 100% inspectable Python 3.10+ stdlib local code with zero telemetry and zero outbound calls. NOT affiliated with `atlas-quant-signals.com / atlasquantltd.com` or any third-party signal-selling website.
