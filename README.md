@@ -81,6 +81,13 @@ Prefer a minimal dark background or your own photo/video? Simply replace either 
 
 ---
 
+## Security, Auditability & Official Domains | 安全审计与官方唯一地址
+
+- **100% Inspectable Local Code**：The open-source edition runs purely on Python 3.10+ standard library (`zero pip install`, zero telemetry, zero outbound network calls). Clone and audit every line locally before connecting any live feed.
+- **Official Domains Only**：The **only** official channels for this project are `https://github.com/cezzv0816-max/atlas-quant` and `https://cezzv0816-max.github.io/atlas-quant/`. This project is **not affiliated** with `atlas-quant-signals.com` or any third-party signal-selling website.
+
+---
+
 ## Disclaimer | 免责声明
 
 This software is provided for **informational and data visualization purposes only**. It does not constitute financial or investment advice. All trading decisions and executions are performed solely by the user on their own accounts at their own risk.
