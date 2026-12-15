@@ -1762,10 +1762,10 @@
       jPos.push({ x: x, y: y, z: j.z });
       var el = $('jn-' + i);
       if (el) {
-        el.classList.toggle('focus', S.fan && i === FOCUS);
+        el.classList.toggle('focus', !!(S.fan && i === FOCUS));
         el.classList.toggle('dimmed', !!(S.fan && i !== FOCUS));
         el.style.transform = 'translate3d(' + (x - jl / 2).toFixed(1) + 'px,' + (y - jl / 2).toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + (sc * j.flip).toFixed(3) + ',' + sc.toFixed(3) + ')';
-        if (!S.fan) el.style.opacity = Math.min(1, 0.52 + j.z * 0.42).toFixed(2);
+        el.style.opacity = S.fan ? '' : Math.min(1, 0.52 + j.z * 0.42).toFixed(2);
       }
       var lbl = $('jl-' + i);
       if (lbl) {
@@ -2087,9 +2087,15 @@
     void card.offsetWidth;
     box.classList.add('on');
   }
+  function _fanDebounced() {
+    var now = Date.now();
+    if (S.fanLockUntil && now < S.fanLockUntil) return true;
+    S.fanLockUntil = now + 320;
+    return false;
+  }
   function toggleJellyBranch(kind) {
-    /* V4.7：五个水母全部走全息弧形展开 + 右侧放大详情卡（各水母独立形态） */
-    if (!kind) return;
+    /* V4.8.8：320ms 移动端触控防抖，杜绝轻点双触发导致详情卡闪退 */
+    if (!kind || _fanDebounced()) return;
     if (S.fan === kind) { closeFan(); return; }
     openFan(kind);
   }
@@ -2307,10 +2313,12 @@
     var focusIdx = BRANCH_META[S.fan] ? BRANCH_META[S.fan].idx : 0;
     var focusJelly = $('jn-' + focusIdx);
     if (orb && focusJelly) {
-      var or = orb.getBoundingClientRect(), jr = focusJelly.getBoundingClientRect();
-      if (or.width > 0 && jr.width > 0) {
-        var ox = or.left + or.width * 0.72, oy = or.top + or.height / 2;
-        var jx = jr.left + jr.width * 0.25, jy = jr.top + jr.height / 2;
+      var jlSize = JELLY_SIZE || 160;
+      var ox = W * 0.135 + Math.min(58, W * 0.036);
+      var oy = H * 0.50;
+      var jx = W * 0.245 - jlSize * 0.36;
+      var jy = H * 0.50;
+      if (jx > ox + 12) {
         var corePath = 'M' + ox.toFixed(1) + ',' + oy.toFixed(1) + ' L' + jx.toFixed(1) + ',' + jy.toFixed(1);
         var cl = document.createElementNS(ns, 'path');
         cl.setAttribute('d', corePath); cl.setAttribute('class', 'fan-core-line');
@@ -2523,9 +2531,16 @@
     }).join('');
     bar.hidden = false;
   }
+  function triggerFanTransition(pv) {
+    if (!pv) return;
+    pv.classList.add('fan-transitioning');
+    if (S.fanTransTimer) clearTimeout(S.fanTransTimer);
+    S.fanTransTimer = setTimeout(function () { pv.classList.remove('fan-transitioning'); }, 560);
+  }
   function renderFan() {
     var pv = $('view-portal'), host = $('portal-fan-host'), card = $('portal-detail'), pfc = $('portal-focus-card');
     if (!pv || !host) return;
+    triggerFanTransition(pv);
     if (!S.fan) {
       pv.classList.remove('fan-open');
       host.innerHTML = '';
@@ -2535,14 +2550,27 @@
       var svg0 = $('portal-fan-svg'); if (svg0) svg0.innerHTML = '';
       Array.prototype.forEach.call($$('#view-portal .jelly-actor'), function (el) { el.classList.remove('focus', 'dimmed'); });
       Array.prototype.forEach.call($$('#view-portal .jelly-label'), function (el) { el.classList.remove('dimmed'); });
+      portalTick(Date.now() / 1000);
       return;
     }
     var rows = fanRows(S.fan);
     var meta = BRANCH_META[S.fan] || BRANCH_META.CONTRACTS;
+    var focusId = 'jn-' + meta.idx;
+    Array.prototype.forEach.call($$('#view-portal .jelly-actor'), function (el) {
+      var isFocus = el.id === focusId;
+      el.classList.toggle('focus', isFocus);
+      el.classList.toggle('dimmed', !isFocus);
+      el.style.opacity = '';
+    });
+    Array.prototype.forEach.call($$('#view-portal .jelly-label'), function (el) {
+      el.classList.add('dimmed');
+    });
     if (pfc) {
       $('pfc-title').textContent = meta.title;
       $('pfc-sub').textContent = '✦ ' + rows.length + (fanIsContractMode(S.fan) ? ' 合约' : ' 节点');
       $('pfc-meta').textContent = meta.sub || '';
+      pfc.hidden = true;
+      void pfc.offsetWidth;
       pfc.hidden = false;
     }
     renderFanBar();
@@ -2557,6 +2585,7 @@
     }).join('') : '<div class="jb-empty">当前分组暂无节点</div>';
     applyDataStyles(host);
     pv.classList.add('fan-open');
+    portalTick(Date.now() / 1000);
     positionArcNodes();
     renderFanCard(rows.filter(function (r) { return r.id === S.fanPick; })[0] || null);
     requestAnimationFrame(drawFanThreads);
@@ -2569,6 +2598,7 @@
     renderFan();
   }
   function fanSwitch(kind) {
+    if (!kind || S.fan === kind || _fanDebounced()) return;
     S.fan = kind;
     S.fanPick = null;
     renderFan();
@@ -2580,10 +2610,19 @@
     return true;
   }
   function fanPick(pair) {
+    if (!pair || S.fanPick === pair || _fanDebounced()) return;
     S.fanPick = pair;
+    var host = $('portal-fan-host');
+    if (host) {
+      Array.prototype.forEach.call(host.querySelectorAll('.fan-node'), function (el) {
+        el.classList.toggle('on', el.dataset.id === pair);
+      });
+    }
     var card = $('portal-detail');
-    if (card) { card.classList.remove('on'); }
-    renderFan();
+    if (card) { card.classList.remove('on'); void card.offsetWidth; }
+    var rows = fanRows(S.fan);
+    var sel = rows.filter(function (r) { return r.id === pair; })[0] || rows[0] || null;
+    renderFanCard(sel);
   }
   function fanEnter(sym) {
     var pick = sym;
@@ -3496,17 +3535,15 @@
     sizeJellies();
     /* 无论 reduced-motion 与否都同步落位一次，引导页开局即 5 只水母在场 */
     portalTick(Date.now() / 1000);
-    if (!reduce) {
-      var lastTick = 0;
-      var portalFrame = function (now) {
-        S.portalRAF = requestAnimationFrame(portalFrame);
-        if (!portalVisible()) { lastTick = 0; return; }
-        if (now - lastTick < 40) return;
-        lastTick = now;
-        portalTick(now / 1000);
-      };
+    var lastTick = 0;
+    var portalFrame = function (now) {
       S.portalRAF = requestAnimationFrame(portalFrame);
-    }
+      if (!portalVisible()) { lastTick = 0; return; }
+      if (now - lastTick < 40) return;
+      lastTick = now;
+      portalTick(now / 1000);
+    };
+    S.portalRAF = requestAnimationFrame(portalFrame);
     window.addEventListener('resize', function () { sizeJellies(); renderHeader(); if (S.branch) renderJellyBranch(); });
     loadBranding();
     initComplianceModal();
