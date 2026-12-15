@@ -1,4 +1,4 @@
-# Atlas Quant Console — Self-Hosted Multi-Asset Trading & Risk Intelligence UI
+# Atlas Risk Cockpit — Self-Hosted Multi-Asset Trading & Risk Intelligence UI
 
 <p align="center">
   <a href="https://cezzv0816-max.github.io/atlas-risk-cockpit/"><img src="https://img.shields.io/badge/Live%20Website-Open-2dd4bf?style=for-the-badge" alt="Live Website" /></a>
@@ -25,9 +25,9 @@
 
 ---
 
-## Why Atlas Quant Console? | 为什么选择 Atlas？
+## Why Atlas Risk Cockpit? | 为什么选择 Atlas？
 
-Most algorithmic trading dashboards are either rigid tables or cloud SaaS tools that ask for your exchange API keys. **Atlas Quant Console** runs 100% locally with **zero cloud custody**, combining institutional-grade risk telemetry with a cinema-grade spatial UI:
+Most algorithmic trading dashboards are either rigid tables or cloud SaaS tools that ask for your exchange API keys. **Atlas Risk Cockpit** runs 100% locally with **zero cloud custody**, combining institutional-grade risk telemetry with a cinema-grade spatial UI:
 
 - **Multi-Timeframe Algorithmic Risk Cockpit**：Interactive `5m / 15m / 1h / 4h` candlestick canvas with **4h EMA200 regime filter**, **Donchian breakout trigger rails**, **pullback-rejection risk context**, benchmark overlay (`QQQ / SPY / BTC`), and MBI / Two-Pole momentum matrix.
 - **Open JSON Adapter v1 (Strategy-Agnostic)**：Plug in your own **Python**, **Freqtrade**, **Binance Futures**, **CCXT**, or **TradingView** feed in minutes via [`adapter/SCHEMA.md`](adapter/SCHEMA.md) — zero third-party backend dependencies.

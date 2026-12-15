@@ -4,27 +4,27 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="google" content="notranslate" />
-<title>Atlas Quant Terminal — Self-Hosted Multi-Asset Trading &amp; Risk Intelligence UI | 私有化量化风控观测台</title>
+<title>Atlas Risk Cockpit — Self-Hosted Multi-Asset Trading &amp; Risk Intelligence UI | 私有化量化风控观测台</title>
 <meta name="description" content="Open-source self-hosted multi-asset quantitative trading &amp; risk intelligence cockpit for Crypto, US Equities, Gold &amp; Oil. Features 4h EMA200 regime filter, Donchian breakout rails, FOMC/earnings blackout gates, live interactive demo, and swappable wallpapers. 私有化多资产量化风控观测台，零云端托管。" />
 <meta name="keywords" content="quant dashboard, algorithmic trading ui, self-hosted trading terminal, binance futures dashboard, freqtrade ui, multi-asset risk management, donchian breakout, ema200 regime filter, crypto equities gold oil cockpit, 量化交易终端, 私有化量化风控, 多资产行情观测台" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://cezzv0816-max.github.io/atlas-risk-cockpit/" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cezzv0816-max.github.io/atlas-risk-cockpit/" />
-<meta property="og:site_name" content="Atlas Quant Terminal" />
-<meta property="og:title" content="Atlas Quant Terminal — Self-Hosted Multi-Asset Risk &amp; Intelligence Cockpit" />
+<meta property="og:site_name" content="Atlas Risk Cockpit" />
+<meta property="og:title" content="Atlas Risk Cockpit — Self-Hosted Multi-Asset Risk &amp; Intelligence Cockpit" />
 <meta property="og:description" content="Self-hosted multi-asset quant risk &amp; intelligence cockpit (Crypto, US Equities, Gold &amp; Oil). Zero cloud custody, expandable watchlist, 4h EMA200 &amp; macro/earnings gates, swappable wallpapers. Try the live interactive demo." />
 <meta property="og:image" content="https://cezzv0816-max.github.io/atlas-risk-cockpit/web/media/preview-console.png" />
 <meta property="og:image:alt" content="Atlas Quant Multi-Asset Risk Intelligence Console" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Atlas Quant Terminal — Self-Hosted Multi-Asset Risk &amp; Intelligence UI" />
+<meta name="twitter:title" content="Atlas Risk Cockpit — Self-Hosted Multi-Asset Risk &amp; Intelligence UI" />
 <meta name="twitter:description" content="Open-source self-hosted quant risk cockpit for Crypto, US Equities, Gold &amp; Oil with 4h EMA200 filter, macro/earnings gates &amp; live interactive demo." />
 <meta name="twitter:image" content="https://cezzv0816-max.github.io/atlas-risk-cockpit/web/media/preview-console.png" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Atlas Quant Terminal",
+  "name": "Atlas Risk Cockpit",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Windows, macOS, Linux, Web",
   "url": "https://cezzv0816-max.github.io/atlas-risk-cockpit/",
@@ -45,13 +45,13 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Does Atlas Quant Console work with Freqtrade, Binance Futures, or custom Python / CCXT strategies?",
+      "name": "Does Atlas Risk Cockpit work with Freqtrade, Binance Futures, or custom Python / CCXT strategies?",
       "acceptedAnswer": {"@type": "Answer", "text": "Yes. The open-source UI includes a strategy-agnostic JSON Adapter v1 (adapter/SCHEMA.md) so you can connect any Python, Freqtrade, CCXT, or Binance Futures bot locally in minutes without third-party cloud dependencies."}
     },
     {
       "@type": "Question",
       "name": "Do I need to upload my exchange API keys to a cloud server?",
-      "acceptedAnswer": {"@type": "Answer", "text": "No. Atlas Quant Console is 100% self-hosted on your own PC or VPS with zero cloud custody. Commercial editions only use read-only exchange API keys encrypted locally with hardware fingerprint binding."}
+      "acceptedAnswer": {"@type": "Answer", "text": "No. Atlas Risk Cockpit is 100% self-hosted on your own PC or VPS with zero cloud custody. Commercial editions only use read-only exchange API keys encrypted locally with hardware fingerprint binding."}
     },
     {
       "@type": "Question",
@@ -365,7 +365,7 @@
 <footer class="site-footer">
   <p data-i18n-html="disclaimer"><strong>免责声明：</strong>本工具仅用于行情数据可视化与风控辅助观测，不构成任何投资或财务建议。所有交易行为均由用户自有账户执行，风险自担。</p>
   <p class="official-notice" data-i18n-html="official_notice"><strong>官方唯一声明：</strong>本项目官方唯一地址为 <code>github.com/cezzv0816-max/atlas-risk-cockpit</code> 与 <code>cezzv0816-max.github.io/atlas-risk-cockpit</code>，与任何第三方喊单或 <code>*-signals.com</code> 网站无关。</p>
-  <small translate="no">© 2026 Atlas Quant Console · Self-Hosted Market Intelligence &amp; Risk Visualization</small>
+  <small translate="no">© 2026 Atlas Risk Cockpit · Self-Hosted Market Intelligence &amp; Risk Visualization</small>
 </footer>
 
 <script>
@@ -458,7 +458,7 @@
       official_notice: '<strong>官方唯一声明：</strong>本项目官方唯一地址为 <code>github.com/cezzv0816-max/atlas-risk-cockpit</code> 与 <code>cezzv0816-max.github.io/atlas-risk-cockpit</code>，与任何第三方喊单或 <code>*-signals.com</code> 网站无关。'
     },
     en: {
-      title: 'Atlas Quant Console — Private Multi-Asset Intelligence & Risk Cockpit',
+      title: 'Atlas Risk Cockpit — Private Multi-Asset Intelligence & Risk Cockpit',
       brand_sub: 'QUANT',
       nav_feat: 'Capabilities', nav_prev: 'Live Preview', nav_price: 'Licensing', nav_demo: 'Interactive Demo →',
       hero_pill: 'SELF-HOSTED · ZERO CLOUD CUSTODY · INSTITUTIONAL RISK TELEMETRY',
@@ -590,7 +590,7 @@
     var name = curLang === 'en' ? t.en : t.zh;
     document.getElementById('ck-tier-name').textContent = name;
     document.getElementById('ck-tier-price').textContent = t.price;
-    var subj = encodeURIComponent('[Atlas Quant License] ' + t.en + ' (' + t.price + ')');
+    var subj = encodeURIComponent('[Atlas Risk Cockpit License] ' + t.en + ' (' + t.price + ')');
     var body = encodeURIComponent(
       curLang === 'en'
         ? 'Edition: ' + t.en + ' (' + t.price + ')\nNetwork (Arbitrum / BEP20 / ERC20): \nTxID: \nMachine ID (optional): \n'
