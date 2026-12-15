@@ -1,4 +1,26 @@
 User-agent: *
 Allow: /
 
+# Explicitly welcome AI Search & LLM crawlers (GEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
 Sitemap: https://cezzv0816-max.github.io/atlas-quant/sitemap.xml
