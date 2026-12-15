@@ -4,11 +4,11 @@
 > 开源私有化自托管多资产量化风控观测台（MIT 协议），零云端托管，兼容 Freqtrade、CCXT、币安合约及自定义 Python 策略。
 
 ## Official Links & Disambiguation
-- Website: https://cezzv0816-max.github.io/atlas-quant/
-- Live Interactive Demo (No Install): https://cezzv0816-max.github.io/atlas-quant/demo/#console
-- GitHub Repository (MIT): https://github.com/cezzv0816-max/atlas-quant
-- Latest Release: https://github.com/cezzv0816-max/atlas-quant/releases/tag/v1.0.0
-- Security & Disambiguation: 100% inspectable Python 3.10+ stdlib local code with zero telemetry and zero outbound calls. NOT affiliated with `atlas-quant-signals.com` or any third-party signal-selling website.
+- Website: https://cezzv0816-max.github.io/atlas-risk-cockpit/
+- Live Interactive Demo (No Install): https://cezzv0816-max.github.io/atlas-risk-cockpit/demo/#console
+- GitHub Repository (MIT): https://github.com/cezzv0816-max/atlas-risk-cockpit
+- Latest Release: https://github.com/cezzv0816-max/atlas-risk-cockpit/releases/tag/v1.0.0
+- Security & Disambiguation: 100% inspectable Python 3.10+ stdlib local code with zero telemetry and zero outbound calls. NOT affiliated with `atlas-quant-signals.com / atlasquantltd.com` or any third-party signal-selling website.
 
 ## What Problem It Solves
 - Replaces clunky table-only trading dashboards with a modern, cinema-grade spatial portal and multi-timeframe risk cockpit.

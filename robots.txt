@@ -23,4 +23,4 @@ Allow: /
 User-agent: Baiduspider
 Allow: /
 
-Sitemap: https://cezzv0816-max.github.io/atlas-quant/sitemap.xml
+Sitemap: https://cezzv0816-max.github.io/atlas-risk-cockpit/sitemap.xml
