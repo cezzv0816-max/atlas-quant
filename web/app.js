@@ -837,6 +837,13 @@
       '<button type="button" class="sbr-btn active" data-sbsort="value" title="按持仓与临近触发机会排序（快捷键 ↑/↓ 切换合约）">🎯 操作价值</button>' +
       '<button type="button" class="sbr-btn" data-sbsort="anomaly" title="按 4h 振幅倍数与 24h 涨跌幅揪出异常波动合约">⚡ 异常波动 <em id="sbr-anom-cnt">0</em></button>';
     pillsEl.parentNode.insertBefore(bar, pillsEl.nextSibling);
+    if (!$('sb-kbd-hint')) {
+      var kh = document.createElement('div');
+      kh.id = 'sb-kbd-hint';
+      kh.className = 'sb-kbd-hint';
+      kh.innerHTML = '<kbd>↑↓</kbd>切合约 <kbd>1-4</kbd>周期 <kbd>M</kbd>暗黑 <kbd>Esc</kbd>返回';
+      pillsEl.parentNode.appendChild(kh);
+    }
   }
   function renderSidebar() {
     ensureHoldingPill();

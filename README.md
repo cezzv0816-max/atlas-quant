@@ -33,6 +33,7 @@ Most algorithmic trading dashboards are either rigid tables or cloud SaaS tools 
 - **Open JSON Adapter v1 (Strategy-Agnostic)**：Plug in your own **Python**, **Freqtrade**, **Binance Futures**, **CCXT**, or **TradingView** feed in minutes via [`adapter/SCHEMA.md`](adapter/SCHEMA.md) — zero third-party backend dependencies.
 - **Expandable Multi-Asset Watchlist**：Monitor Crypto (`BTC/ETH/SOL`), US Equities & AI Semiconductors (`NVDA/TSLA/AAPL/AVGO/MU/AMD`), Gold/Silver (`XAU/XAG`), and Crude Oil/Gas (`BZ/CL/NATGAS`) in one unified cockpit.
 - **One-Click Minimal Obsidian Dark Mode & Swappable Wallpapers**：Switch instantly between **Minimal Obsidian Dark Pro Mode** (zero wallpaper/blur distraction for fast trading decisions) and **Spatial Wallpaper Mode** right from the top toolbar (`◐ 极简暗黑` / `✦ 空间壁纸`), or drop any custom image/MP4 into `web/media/`.
+- **3-Second Opportunity / Anomaly Radar & Trader Keyboard Flow**：Sort 30+ contracts by **Actionable Value (`🎯`)** or **Abnormal Volatility (`⚡`)** in 1 click, and navigate without touching the mouse (`↑`/`↓` switch contract, `1`–`4` switch `5m`/`15m`/`1h`/`4h`, `M` toggle Minimal Dark, `Esc` dismiss).
 - **Ready-to-Run Live Bridges Included (`examples/`)**：
   - [`examples/binance_public_feed.py`](examples/binance_public_feed.py)：Zero-API-Key live Binance Futures public 4h EMA200 & Donchian feed (Python stdlib only).
   - [`examples/freqtrade_bridge.py`](examples/freqtrade_bridge.py)：Read-only Freqtrade REST API → Atlas Risk Cockpit snapshot bridge.
