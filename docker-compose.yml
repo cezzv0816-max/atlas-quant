@@ -1,0 +1,19 @@
+services:
+  atlas-risk-cockpit:
+    build: .
+    container_name: atlas-risk-cockpit
+    restart: unless-stopped
+    ports:
+      # Loopback-only by default for security (change to "8899:8899" only behind HTTPS reverse proxy)
+      - "127.0.0.1:8899:8899"
+    environment:
+      - ATLAS_HOST=0.0.0.0
+      - ATLAS_PORT=8899
+    volumes:
+      # Drop your own background image/MP4 in ./web/media to customize without rebuilding
+      - ./web/media:/app/web/media:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8899/api/status', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

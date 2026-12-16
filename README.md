@@ -84,10 +84,17 @@ Three concrete cases pulled directly from our live Linux production logs (dollar
 
 ---
 
-## Quick Start (30 Seconds, Zero `pip install`) | 30 秒本地运行
+## Quick Start (Docker or 30-Second Local Run) | 快速部署（Docker 一键常驻 / 本地零依赖）
 
-Requires **Python 3.10+** (100% Python standard library — **zero third-party dependencies**):
+### Option A — Docker Compose (Recommended for 7×24 Self-Hosted Ops)
+```bash
+git clone https://github.com/cezzv0816-max/atlas-risk-cockpit.git
+cd atlas-risk-cockpit
+docker compose up -d
+```
+Runs as a non-root container with automatic restart (`restart: unless-stopped`), loopback-only port binding (`127.0.0.1:8899`), and built-in `/api/status` health checks.
 
+### Option B — Local Python 3.10+ (Zero `pip install`)
 ```bash
 git clone https://github.com/cezzv0816-max/atlas-risk-cockpit.git
 cd atlas-risk-cockpit

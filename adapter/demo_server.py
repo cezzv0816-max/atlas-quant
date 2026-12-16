@@ -351,6 +351,9 @@ class DemoHandler(BaseHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    srv = ThreadingHTTPServer(('127.0.0.1', 8899), DemoHandler)
-    print('Atlas Terminal Demo running at http://127.0.0.1:8899/ (#console for main view)')
+    import os
+    host = os.environ.get('ATLAS_HOST', '127.0.0.1')
+    port = int(os.environ.get('ATLAS_PORT', '8899'))
+    srv = ThreadingHTTPServer((host, port), DemoHandler)
+    print(f'Atlas Risk Cockpit running at http://{host}:{port}/ (#console for main view)')
     srv.serve_forever()

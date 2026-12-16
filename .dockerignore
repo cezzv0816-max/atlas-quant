@@ -1,0 +1,12 @@
+.git
+.github
+demo
+landing
+*.md
+index.html
+robots.txt
+sitemap.xml
+llms.txt
+google*.html
+__pycache__
+*.pyc
