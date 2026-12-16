@@ -53,10 +53,15 @@ Then open in your browser:
 
 ---
 
-## Edition Comparison (Included vs. Not Included) | 版本功能差异对比
+## Pricing & Edition Comparison | 透明买断定价与版本差异
 
-This repository contains the **Open-Source Edition (\$0)** (UI + Demo JSON Adapter + basic alert script).  
-Self-hosted commercial editions add the live read-only Binance Futures collector, hardware-encrypted API vault, FOMC/earnings blackout gates, and 1-click deployment bundles:
+**Atlas Risk Cockpit** uses **one-time self-hosted licensing** (no mandatory monthly SaaS subscription).  
+All commercial tiers include **1st-year updates, bilingual PDF setup guide, Docker + Windows/macOS 1-click launcher, and 2-device RSA-2048 license**:
+
+- **Open-Source Edition — \$0 (MIT License)**：Full Spatial Portal + Risk Console UI + Open JSON Adapter v1 + `examples/freqtrade_bridge.py` + basic alert script.
+- **Pro Terminal — \$199 USD one-time (~¥1,400 RMB)**：Adds live read-only Binance Futures collector, hardware-encrypted local API vault, strategy hard metrics & % equity curve, and 1-click deployment bundles.
+- **Macro Intelligence — \$349 USD one-time (~¥2,500 RMB)**：Everything in Pro + News Catalyst Veto Gate, FOMC blackout & ±24h US earnings engine, private self-hosted Telegram/Discord intel bot, and 4h EMA200 entanglement engine.
+- **White-Label Edition — \$999 USD one-time (~¥7,200 RMB)**：Everything in Macro + custom brand name/logo/footer + 1-on-1 guided setup session.
 
 | Capability / 功能模块 | Open-Source (\$0) | Pro (\$199) | Macro (\$349) | White-Label (\$999) |
 |---|:---:|:---:|:---:|:---:|
