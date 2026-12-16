@@ -32,6 +32,20 @@ If you run automated strategies across Crypto, US Equities, Gold, and Oil overni
 
 ---
 
+## Real Production Post-Mortems (Desensitized) | 真实实盘风控复盘
+
+Three concrete cases pulled directly from our live Linux production logs (dollar sizes omitted; percentages and rule codes kept verbatim):
+
+1. **2026-12-16 · `ETH` Pullback-Rejection Short vs. `AAPL` News Veto**
+   - Under a 4h EMA200 downtrend, `ETH` bounced into 4h EMA20/EMA50 resistance and broke its 15m micro-platform, capturing a clean **`+5.41%`** directional move with a tight `[1.4–2.2]×ATR` structural stop.
+   - In the same session, `AAPL` spiked **`2.5×`** normal 15m volatility just `0.66%` from its short trigger, but the **Catalyst Veto Gate** flagged the breaking Micron–Apple \$8.5B US manufacturing agreement (`MAJOR_CATALYST_BULLISH · VETO`) and automatically blocked counter-news shorting.
+2. **2026-12-16 · `NBIS` Fail-Closed Wide-Stop Rejection (`8.22% > 6.0%`)**
+   - High-beta AI equity `NBIS` triggered a 4h breakdown at `84.88` with a `3×4h ATR` stop at `91.86` (**`8.22%`** stop distance). The Fail-Closed risk gate logged `FINAL_STOP_DISTANCE_INVALID` and skipped the entry rather than accepting an oversized stop above the `6.0%` equity ceiling.
+3. **2026-12-15/16 · Limit-Exit Timeout & Stale-News Replay Hardening**
+   - Two real edge cases surfaced in unattended runs: (a) 10-minute limit-exit timeouts (`TERMINAL_REMAINDER_NO_REFILL`) on thin-book names — resolved by enforcing immediate `market` risk exits and pruning illiquid contracts; (b) re-ingested >24h news headlines and selloff headlines triggering false bullish tags — resolved via a hard **24h freshness filter** and **bearish-headline inversion guard**.
+
+---
+
 ## 7×24 Unattended Architecture | 无人值守自动化架构
 
 ```text
