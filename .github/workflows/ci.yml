@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Python syntax check (stdlib only, zero pip install)
+        run: |
+          python -m py_compile adapter/demo_server.py
+          for f in examples/*.py intel_bot/*.py; do
+            if [ -f "$f" ]; then
+              python -m py_compile "$f"
+            fi
+          done
+
+      - name: JavaScript syntax check
+        run: |
+          for f in web/app.js demo/app.js demo/static-fetch-shim.js; do
+            if [ -f "$f" ]; then
+              node --check "$f"
+            fi
+          done
+
+      - name: Adapter HTTP smoke test
+        run: |
+          python adapter/demo_server.py &
+          SERVER_PID=$!
+          sleep 2
+          curl -fsS http://127.0.0.1:8899/api/status | python -c "import sys, json; d=json.load(sys.stdin); assert 'schema' in d, 'missing schema'; print('STATUS_OK:', d.get('schema'))"
+          curl -fsS http://127.0.0.1:8899/api/news-workbench | python -c "import sys, json; d=json.load(sys.stdin); assert isinstance(d, dict); print('NEWS_OK')"
+          kill $SERVER_PID || true

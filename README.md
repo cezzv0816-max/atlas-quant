@@ -1,6 +1,7 @@
 # Atlas Risk Cockpit — Self-Hosted Multi-Asset Trading & Risk Intelligence UI
 
 <p align="center">
+  <a href="https://github.com/cezzv0816-max/atlas-risk-cockpit/actions/workflows/ci.yml"><img src="https://github.com/cezzv0816-max/atlas-risk-cockpit/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
   <a href="https://cezzv0816-max.github.io/atlas-risk-cockpit/"><img src="https://img.shields.io/badge/Live%20Website-Open-2dd4bf?style=for-the-badge" alt="Live Website" /></a>
   <a href="https://cezzv0816-max.github.io/atlas-risk-cockpit/demo/"><img src="https://img.shields.io/badge/Interactive%20Demo-Try%20Now-f59e0b?style=for-the-badge" alt="Interactive Demo" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge" alt="MIT License" /></a>
@@ -70,7 +71,10 @@ Then open in your browser:
 ## Pricing & Edition Comparison | 透明买断定价与版本差异
 
 **Atlas Risk Cockpit** uses **one-time self-hosted licensing** (no mandatory monthly SaaS subscription).  
-All commercial tiers include **1st-year updates, bilingual PDF setup guide, Docker + Windows/macOS 1-click launcher, and 2-device RSA-2048 license**:
+All commercial tiers include **12 months of free feature & security updates, 48-hour email support SLA, bilingual PDF setup guide, Docker + Windows/macOS 1-click launcher, and 2-device RSA-2048 license** — you are **not** buying a frozen, unmaintained snapshot.
+
+> **Why Commercial instead of writing DIY scripts?**  
+> Start with the **free MIT Open-Source Edition** (`examples/binance_public_feed.py` + `examples/freqtrade_bridge.py`) first. Upgrade only if you want to save 100+ hours of production edge-case debugging: exchange-side stop-loss coverage verification, hardware-encrypted API vault, 24h stale-news replay guard, bearish-headline catalyst veto protection, FOMC & ±24h earnings blackout calendars, and 7×24 systemd/Docker self-healing deployment bundles.
 
 - **Open-Source Edition — \$0 (MIT License)**：Full Spatial Portal + Risk Console UI + Open JSON Adapter v1 + `examples/freqtrade_bridge.py` + basic alert script.
 - **Pro Terminal — \$199 USD one-time (~¥1,400 RMB)**：Adds live read-only Binance Futures collector, hardware-encrypted local API vault, strategy hard metrics & % equity curve, and 1-click deployment bundles.
@@ -103,6 +107,7 @@ Prefer a minimal dark background or your own photo/video? Simply replace either 
 ## Security, Auditability & Official Domains | 安全审计与官方唯一地址
 
 - **100% Inspectable Local Code**：The open-source edition runs purely on Python 3.10+ standard library (`zero pip install`, zero telemetry, zero outbound network calls). Clone and audit every line locally before connecting any live feed.
+- **Active Maintenance & Security SLA**：Verified by automated [GitHub Actions CI](.github/workflows/ci.yml) on every push, tracked in [`CHANGELOG.md`](CHANGELOG.md), and backed by a **48-hour vulnerability response SLA** documented in [`SECURITY.md`](SECURITY.md).
 - **Official Domains Only**：The **only** official channels for this project are `https://github.com/cezzv0816-max/atlas-risk-cockpit` and `https://cezzv0816-max.github.io/atlas-risk-cockpit/`. This project is **not affiliated** with `atlas-quant-signals.com / atlasquantltd.com` or any third-party signal-selling website.
 
 ---

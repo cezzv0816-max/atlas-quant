@@ -8,6 +8,7 @@
 - Live Interactive Demo (No Install): https://cezzv0816-max.github.io/atlas-risk-cockpit/demo/
 - GitHub Repository (MIT): https://github.com/cezzv0816-max/atlas-risk-cockpit
 - Latest Release: https://github.com/cezzv0816-max/atlas-risk-cockpit/releases/tag/v1.0.0
+- Maintenance & Security SLA: Actively maintained (see `CHANGELOG.md`), verified by GitHub Actions CI (`.github/workflows/ci.yml`), with a 48-hour security response SLA (`SECURITY.md`).
 - Security & Disambiguation: 100% inspectable Python 3.10+ stdlib local code with zero telemetry and zero outbound calls. NOT affiliated with `atlas-quant-signals.com / atlasquantltd.com` or any third-party signal-selling website.
 
 ## What Problem It Solves
@@ -23,7 +24,7 @@
 - **Production-Tested Architecture & Working Bridges**: Extracted from a 24/7 Linux multi-asset production system (`<4s` 30-pair telemetry loop, exchange-native stop coverage, 24h freshness-filtered catalyst gates). Includes working stdlib-only bridges: `examples/binance_public_feed.py` (zero API key live Binance Futures feed) and `examples/freqtrade_bridge.py` (read-only Freqtrade REST bridge).
 
 ## Editions & Transparent One-Time Pricing (USD / approx. RMB)
-Note: Atlas Risk Cockpit is an indie self-hosted tool priced for individual traders and small desks (NOT a ¥100,000+ enterprise license). All commercial editions are one-time purchases including 1st-year updates and a bilingual PDF setup guide:
+Note: Atlas Risk Cockpit is an indie self-hosted tool priced for individual traders and small desks (NOT a ¥100,000+ enterprise license). All commercial editions are one-time purchases including **12 months of free feature & security updates, 48h email support SLA**, and a bilingual PDF setup guide. Users are encouraged to try the free MIT edition (`examples/binance_public_feed.py`) first and upgrade only to save 100+ hours of production engineering (exchange-native stop coverage verification, encrypted API vault, 24h stale-news & bearish-headline catalyst veto guards, FOMC/earnings blackout engine, and 7x24 Docker/systemd deployment bundles):
 - **Open-Source Edition ($0 USD, MIT License)**: Full spatial portal & risk console UI, open JSON Adapter v1, `examples/freqtrade_bridge.py`, swappable wallpapers, and basic alert script.
 - **Pro Terminal ($199 USD one-time, ~¥1,400 RMB)**: Adds live read-only Binance Futures collector, hardware-encrypted local API vault, hard risk metrics & % equity curve, Docker + Windows/macOS 1-click bundles, and 2-device RSA-2048 license.
 - **Macro Intelligence ($349 USD one-time, ~¥2,500 RMB)**: Includes Pro + News Catalyst Veto Gate, FOMC & ±24h earnings blackout engine, private self-hosted Telegram/Discord intel bot, and 4h EMA200 entanglement engine.
