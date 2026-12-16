@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="dark" />
 <title>Atlas Terminal — Multi-Asset Intelligence & Risk Console</title>
 <link rel="stylesheet" href="./style.css?v=4.7.9" />
-<link rel="stylesheet" href="./terminal.css?v=4.8.9" />
+<link rel="stylesheet" href="./terminal.css?v=4.8.10" />
 </head>
 <body>
 <script src="./static-fetch-shim.js?v=4.8.9"></script>
@@ -105,7 +105,7 @@
         <button class="nav-tab portal-btn" data-on="backToPortal">✦ 引导页</button>
         <button class="nav-tab active" data-sub="main">主控制台</button>
         <button class="nav-tab" data-sub="settings">设置与授权</button>
-        <button type="button" class="nav-tab" id="btn-minimal-mode" onclick="var on=document.body.classList.toggle('minimal-dark');this.textContent=on?'✦ 空间壁纸':'◐ 极简暗黑';this.classList.toggle('active',on);try{localStorage.setItem('atlas_minimal_dark',on?'1':'0');}catch(e){}" title="一键切换极简纯黑专业看盘模式 / 空间壁纸">◐ 极简暗黑</button>
+        <button type="button" class="nav-tab" id="btn-minimal-mode" onclick="var on=document.body.classList.toggle('minimal-dark');var wp=document.getElementById('wallpaper');if(wp)wp.style.display=on?'none':'';this.textContent=on?'✦ 空间壁纸':'◐ 极简暗黑';this.classList.toggle('active',on);try{localStorage.setItem('atlas_minimal_dark',on?'1':'0');}catch(e){}" title="一键切换极简纯黑专业看盘模式 / 空间壁纸">◐ 极简暗黑</button>
       </nav>
 
       <div class="prox-strip" id="prox-strip"></div>
@@ -510,7 +510,7 @@
       </div>
     </div>
   </div>
-<script>try{if(localStorage.getItem('atlas_minimal_dark')==='1'){document.body.classList.add('minimal-dark');var _bm=document.getElementById('btn-minimal-mode');if(_bm){_bm.textContent='✦ 空间壁纸';_bm.classList.add('active');}}}catch(e){}</script>
+<script>try{if(localStorage.getItem('atlas_minimal_dark')==='1'){document.body.classList.add('minimal-dark');var _wp=document.getElementById('wallpaper');if(_wp)_wp.style.display='none';var _bm=document.getElementById('btn-minimal-mode');if(_bm){_bm.textContent='✦ 空间壁纸';_bm.classList.add('active');}}}catch(e){}</script>
 <script src="./app.js?v=4.8.8" defer></script>
 </body>
 </html>

@@ -1398,11 +1398,14 @@ html.boot-console #view-app { opacity: 1 !important; transform: none !important;
 
 
 /* ===== V4.8.10 · One-Click Minimal Obsidian Dark Pro Mode (Zero Wallpaper Distraction) ===== */
-body.minimal-dark {
+body.minimal-dark,
+body.minimal-dark #view-app {
   background: #080b12 !important;
 }
 body.minimal-dark #wallpaper,
+body.minimal-dark .wallpaper,
 body.minimal-dark .main-wp-video {
+  display: none !important;
   opacity: 0 !important;
   visibility: hidden !important;
 }
