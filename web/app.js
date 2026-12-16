@@ -405,17 +405,40 @@
       var sym = pair.split('/')[0].split('-')[0];
       var fam = /^(XAU|XAG)$/i.test(sym) ? 'gold' : (/^(BZ|CL|NATGAS)$/i.test(sym) ? 'oil' : (/^(BTC|ETH|SOL)$/i.test(sym) ? 'crypto' : 'equity'));
       var cap = fam === 'gold' ? 8 : (fam === 'oil' ? 6 : (fam === 'crypto' ? 6 : 10));
+      var volRatio = 1, chg24 = null;
+      if (Array.isArray(bars4) && bars4.length >= 6) {
+        var lb = bars4[bars4.length - 1];
+        var lClose = nv(lb && lb.c);
+        var lRng = (lb && isNum(nv(lb.h)) && isNum(nv(lb.l)) && lClose > 0) ? (nv(lb.h) - nv(lb.l)) / lClose * 100 : 0;
+        var prevB = bars4.slice(Math.max(0, bars4.length - 15), bars4.length - 1);
+        var sumR = 0, cntR = 0;
+        prevB.forEach(function (b) {
+          var bc = nv(b && b.c);
+          if (bc > 0 && isNum(nv(b.h)) && isNum(nv(b.l))) { sumR += (nv(b.h) - nv(b.l)) / bc * 100; cntR++; }
+        });
+        var avgR = cntR ? (sumR / cntR) : 0;
+        if (avgR > 0 && lRng > 0) volRatio = lRng / avgR;
+        if (bars4.length >= 7 && lClose > 0) {
+          var c24 = nv(bars4[bars4.length - 7] && bars4[bars4.length - 7].c);
+          if (c24 > 0) chg24 = (lClose / c24 - 1) * 100;
+        }
+      }
+      var gapVal = geo && isNum(geo.gap) ? geo.gap : null;
+      var isHot = (stage === ST.L || stage === ST.S) && gapVal != null && Math.abs(gapVal) <= 1.8;
+      var isAnomaly = (volRatio >= 1.85) || (chg24 != null && Math.abs(chg24) >= 4.5);
+      var anomScore = Math.max(volRatio, chg24 != null ? Math.abs(chg24) / 2.2 : 0);
       return {
         pair: pair, sym: sym, fam: fam,
         price: price, trigger: geo ? geo.trig : null, stop: geo ? geo.stop : null,
-        gap: geo && isNum(geo.gap) ? geo.gap : null,
+        gap: gapVal,
         stopPct: geo && isNum(geo.trig) && isNum(geo.stop) ? Math.abs(geo.stop - geo.trig) / geo.trig * 100 : null,
         ema200: ema200, hi: geo ? geo.hi : null, lo: geo ? geo.lo : null,
         stage: stage, cap: cap, pending: pending,
         earnDate: earnNext[sym] || null,
         newsState: (m.news && m.news.state) || null,
         dir: pairDirHint,
-        bars4: bars4
+        bars4: bars4,
+        volRatio: volRatio, chg24: chg24, isHot: isHot, isAnomaly: isAnomaly, anomScore: anomScore
       };
     });
     S.pendingCand = [];
@@ -804,10 +827,29 @@
     var all = box.querySelector('[data-flt="all"]');
     if (all && all.nextSibling) box.insertBefore(btn, all.nextSibling); else box.appendChild(btn);
   }
+  function ensureRadarBar() {
+    var pillsEl = $('sb-pills');
+    if (!pillsEl || $('sb-radar-bar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'sb-radar-bar';
+    bar.className = 'sb-radar-bar';
+    bar.innerHTML =
+      '<button type="button" class="sbr-btn active" data-sbsort="value" title="按持仓与临近触发机会排序（快捷键 ↑/↓ 切换合约）">🎯 操作价值</button>' +
+      '<button type="button" class="sbr-btn" data-sbsort="anomaly" title="按 4h 振幅倍数与 24h 涨跌幅揪出异常波动合约">⚡ 异常波动 <em id="sbr-anom-cnt">0</em></button>';
+    pillsEl.parentNode.insertBefore(bar, pillsEl.nextSibling);
+  }
   function renderSidebar() {
     ensureHoldingPill();
+    ensureRadarBar();
     var pills = { all: S.contracts.length, WATCH_LONG: 0, WATCH_SHORT: 0, EMA200_BLOCKED: 0, STANDBY: 0, HOLDING: 0 };
-    S.contracts.forEach(function (c) { pills[c.stage] = (pills[c.stage] || 0) + 1; });
+    var anomCnt = 0;
+    S.contracts.forEach(function (c) {
+      pills[c.stage] = (pills[c.stage] || 0) + 1;
+      if (c.isAnomaly) anomCnt++;
+    });
+    var acEl = $('sbr-anom-cnt'); if (acEl) acEl.textContent = String(anomCnt);
+    var sortMode = S.sbSort || 'value';
+    $$('#sb-radar-bar .sbr-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.sbsort === sortMode); });
     $$('#sb-pills .sb-pill').forEach(function (b) {
       var f = b.dataset.flt;
       b.classList.toggle('active', f === S.filter);
@@ -815,20 +857,38 @@
     });
     $('sb-count').textContent = (pills.HOLDING || 0) + ' 持仓 / ' + S.contracts.length;
     var rows = S.contracts.slice().sort(function (a, b) {
+      if (sortMode === 'anomaly') {
+        var aa = a.isAnomaly ? 0 : 1, ba = b.isAnomaly ? 0 : 1;
+        if (aa !== ba) return aa - ba;
+        return (b.anomScore || 0) - (a.anomScore || 0);
+      }
       var ah = a.stage === ST.H ? 0 : 1, bh = b.stage === ST.H ? 0 : 1;
       if (ah !== bh) return ah - bh;
+      var ahot = a.isHot ? 0 : 1, bhot = b.isHot ? 0 : 1;
+      if (ahot !== bhot) return ahot - bhot;
       return Math.abs(a.gap == null ? 999 : a.gap) - Math.abs(b.gap == null ? 999 : b.gap);
     });
     if (S.filter !== 'all') rows = rows.filter(function (c) { return c.stage === S.filter; });
+    S.visibleSyms = rows.map(function (c) { return c.sym; });
     var box = $('sb-list');
     if (!rows.length) { box.innerHTML = '<div class="sb-empty">该过滤器下无合约</div>'; return; }
     box.innerHTML = rows.map(function (c) {
       var st = stageTag(c.stage);
       var er = c.earnDate ? daysTo(c.earnDate) : null;
-      var mark = er != null && er >= 0 && er <= 30 ? '<i class="earn-mark" title="财报临近">●</i>' : '';
-      return '<div class="sb-item' + (c.pair === S.selected ? ' active' : '') + '" data-on="pickSym|' + esc(c.sym) + '" role="button" tabindex="0">' +
-        '<div class="sb-left"><b>' + esc(c.sym) + '</b><span class="sb-name">' + esc(famLabel(c.fam)) + mark + '</span></div>' +
-        '<div class="sb-right"><span class="sb-tag ' + st.cls + '">' + st.short + '</span><small class="sb-gap ' + (c.gap == null ? 'muted' : (Math.abs(c.gap) < 1.5 ? 'gold' : '')) + '">' + esc(gapText(c.gap)) + '</small></div></div>';
+      var mark = er != null && er >= 0 && er <= 30 ? '<i class="earn-mark" title="财报临近 ±24h 保护">●</i>' : '';
+      var badges = '';
+      if (c.isHot) badges += '<i class="sb-hot-ic" title="距触发轨 ≤ 1.8%，高操作价值">🎯</i>';
+      if (c.isAnomaly) {
+        var anomTxt = c.chg24 != null && Math.abs(c.chg24) >= 4.5 ? ((c.chg24 > 0 ? '+' : '') + c.chg24.toFixed(1) + '%') : (c.volRatio.toFixed(1) + '×');
+        badges += '<i class="sb-anom-ic" title="异常波动雷达：最新 4h 振幅 ' + c.volRatio.toFixed(1) + '× / 24h ' + (c.chg24 != null ? pct(c.chg24) : '—') + '">⚡' + esc(anomTxt) + '</i>';
+      }
+      var subVal = sortMode === 'anomaly'
+        ? (c.chg24 != null ? ('24h ' + (c.chg24 > 0 ? '+' : '') + c.chg24.toFixed(1) + '%') : (c.volRatio.toFixed(1) + '×波'))
+        : gapText(c.gap);
+      var rowCls = 'sb-item' + (c.pair === S.selected ? ' active' : '') + (c.isHot ? ' is-hot' : '') + (c.isAnomaly ? ' is-anom' : '');
+      return '<div class="' + rowCls + '" data-on="pickSym|' + esc(c.sym) + '" role="button" tabindex="0">' +
+        '<div class="sb-left"><b>' + esc(c.sym) + badges + '</b><span class="sb-name">' + esc(famLabel(c.fam)) + mark + '</span></div>' +
+        '<div class="sb-right"><span class="sb-tag ' + st.cls + '">' + st.short + '</span><small class="sb-gap ' + (c.isAnomaly && sortMode === 'anomaly' ? 'coral' : (c.gap == null ? 'muted' : (Math.abs(c.gap) < 1.8 ? 'gold' : ''))) + '">' + esc(subVal) + '</small></div></div>';
     }).join('');
     var cur = S.contracts.filter(function (c) { return c.pair === S.selected; })[0];
     if (cur) highlightSidebar(cur);
@@ -2868,14 +2928,47 @@
       }
       var t = e.target.closest ? e.target.closest('[data-on]') : null;
       if (t) { handleAction(t.dataset.on); return; }
-      var b = e.target.closest('[data-flt],[data-ns],[data-et],[data-tf],[data-idx],[data-sub]');
+      var b = e.target.closest('[data-flt],[data-sbsort],[data-ns],[data-et],[data-tf],[data-idx],[data-sub]');
       if (b) {
         if (b.dataset.flt) { S.filter = b.dataset.flt; renderAll(); }
+        else if (b.dataset.sbsort) { S.sbSort = b.dataset.sbsort; renderSidebar(); }
         else if (b.dataset.ns) { S.newsScope = b.dataset.ns; renderNews(); }
         else if (b.dataset.et) { S.intelTab = b.dataset.et; renderIntel(); }
         else if (b.dataset.tf) { S.tf = b.dataset.tf; S.kOffset = 0; S.hover = null; $$('.tf-btn[data-tf]').forEach(function (x) { x.classList.toggle('active', x.dataset.tf === S.tf); }); drawKline(); drawIdx(); }
         else if (b.dataset.idx) { S.bench = b.dataset.idx; renderIdx(); }
         else if (b.dataset.sub) setSub(b.dataset.sub);
+      }
+    });
+    document.addEventListener('keydown', function (ev) {
+      var tag = ev.target && ev.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      var k = ev.key;
+      if (k === 'Escape') {
+        if (S.fan || S.branch) { closeJellyBranch(); return; }
+        var mm = $('mc-mask'); if (mm && !mm.hidden) { mm.hidden = true; return; }
+        return;
+      }
+      if (k === 'm' || k === 'M') {
+        var bm = $('btn-minimal-mode'); if (bm) bm.click();
+        return;
+      }
+      var appOn = $('view-app') && $('view-app').classList.contains('active');
+      if (!appOn) return;
+      var tfMap = { '1': '5m', '2': '15m', '3': '1h', '4': '4h' };
+      if (tfMap[k]) {
+        S.tf = tfMap[k]; S.kOffset = 0; S.hover = null;
+        $$('.tf-btn[data-tf]').forEach(function (x) { x.classList.toggle('active', x.dataset.tf === S.tf); });
+        drawKline(); drawIdx();
+        return;
+      }
+      if ((k === 'ArrowDown' || k === 'ArrowUp') && S.visibleSyms && S.visibleSyms.length) {
+        ev.preventDefault();
+        var curSym = S.selected ? S.selected.split('/')[0] : S.visibleSyms[0];
+        var idx = S.visibleSyms.indexOf(curSym);
+        var nxt = idx < 0 ? 0 : (idx + (k === 'ArrowDown' ? 1 : -1) + S.visibleSyms.length) % S.visibleSyms.length;
+        pickSym(S.visibleSyms[nxt]);
+        var activeEl = document.querySelector('#sb-list .sb-item.active');
+        if (activeEl && activeEl.scrollIntoView) activeEl.scrollIntoView({ block: 'nearest' });
       }
     });
     $('btn-band').addEventListener('click', function () { S.showBand = !S.showBand; renderChartCard(); });
