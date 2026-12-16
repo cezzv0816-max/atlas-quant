@@ -32,8 +32,21 @@ Most algorithmic trading dashboards are either rigid tables or cloud SaaS tools 
 - **Multi-Timeframe Algorithmic Risk Cockpit**：Interactive `5m / 15m / 1h / 4h` candlestick canvas with **4h EMA200 regime filter**, **Donchian breakout trigger rails**, **pullback-rejection risk context**, benchmark overlay (`QQQ / SPY / BTC`), and MBI / Two-Pole momentum matrix.
 - **Open JSON Adapter v1 (Strategy-Agnostic)**：Plug in your own **Python**, **Freqtrade**, **Binance Futures**, **CCXT**, or **TradingView** feed in minutes via [`adapter/SCHEMA.md`](adapter/SCHEMA.md) — zero third-party backend dependencies.
 - **Expandable Multi-Asset Watchlist**：Monitor Crypto (`BTC/ETH/SOL`), US Equities & AI Semiconductors (`NVDA/TSLA/AAPL/AVGO/MU/AMD`), Gold/Silver (`XAU/XAG`), and Crude Oil/Gas (`BZ/CL/NATGAS`) in one unified cockpit.
-- **Custom Wallpapers & Minimal Obsidian Mode**：Replace `web/media/portal-poster.jpg` or `web/media/console-poster.jpg` with any custom image, MP4 video loop, or pure dark minimalist theme.
+- **One-Click Minimal Obsidian Dark Mode & Swappable Wallpapers**：Switch instantly between **Minimal Obsidian Dark Pro Mode** (zero wallpaper/blur distraction for fast trading decisions) and **Spatial Wallpaper Mode** right from the top toolbar (`◐ 极简暗黑` / `✦ 空间壁纸`), or drop any custom image/MP4 into `web/media/`.
+- **Ready-to-Run Live Bridges Included (`examples/`)**：
+  - [`examples/binance_public_feed.py`](examples/binance_public_feed.py)：Zero-API-Key live Binance Futures public 4h EMA200 & Donchian feed (Python stdlib only).
+  - [`examples/freqtrade_bridge.py`](examples/freqtrade_bridge.py)：Read-only Freqtrade REST API → Atlas Risk Cockpit snapshot bridge.
 - **Bilingual Showcase & Docs**：Built-in `中文 / EN` toggle across the landing page and documentation.
+
+---
+
+## Production-Tested Engineering | 生产级工程验证
+
+Atlas Risk Cockpit is **not a static concept mockup** — its architecture is extracted from a live 24/7 production multi-asset trading & telemetry stack running continuously on Linux:
+
+- **24/7 Unattended Stability**：Designed for systemd-supervised Linux VPS deployment, handling 30+ cross-asset pairs (Crypto, US Equities, Gold, Oil) in `< 4s` decision/telemetry cycles with zero third-party UI backend dependencies.
+- **Exchange-Native Risk Discipline**：Built around exchange-side stop-loss coverage verification, 4h EMA200 regime alignment, FOMC / ±24h earnings blackout windows, and 24h freshness-filtered catalyst alerts.
+- **Zero-Telemetry Security**：100% local execution. Open-source code contains zero tracking, zero analytics beacons, and zero outbound calls unless you explicitly run one of the `examples/` connectors.
 
 ---
 

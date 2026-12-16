@@ -1395,3 +1395,21 @@ html.boot-console #view-app { opacity: 1 !important; transform: none !important;
   .bento-col { height: auto; }
   .bento-feed .pnl-review-list { max-height: 240px; }
 }
+
+
+/* ===== V4.8.10 · One-Click Minimal Obsidian Dark Pro Mode (Zero Wallpaper Distraction) ===== */
+body.minimal-dark {
+  background: #080b12 !important;
+}
+body.minimal-dark #wallpaper,
+body.minimal-dark .main-wp-video {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+body.minimal-dark .glass {
+  background: linear-gradient(180deg, rgba(16, 21, 32, 0.96), rgba(11, 15, 24, 0.98)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45) !important;
+}

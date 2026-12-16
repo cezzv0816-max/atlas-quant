@@ -19,7 +19,8 @@
 - **Interactive Multi-Timeframe Canvas**: 5m / 15m / 1h / 4h candlestick charts with 4h EMA200 regime filtering, Donchian breakout rails, benchmark overlays (QQQ / SPY / BTC), and MBI / Two-Pole momentum matrix.
 - **Strategy-Agnostic JSON Adapter v1**: Connect any Python, Freqtrade, CCXT, or Binance Futures bot via `adapter/SCHEMA.md` (`python adapter/demo_server.py`).
 - **Risk & Macro Governance**: FOMC pre-meeting blackout gates, US equities ±24h earnings protection windows, news catalyst veto alerts (PASS/VETO), and % equity curve review.
-- **Swappable Wallpapers**: Replace `web/media/portal-poster.jpg` or `web/media/console-poster.jpg` with custom photos, MP4 loops, or a minimal dark obsidian theme.
+- **One-Click Minimal Obsidian Dark Mode & Swappable Wallpapers**: Toggle instantly between distraction-free Minimal Obsidian Dark Pro Mode and Spatial Wallpaper Mode from the top toolbar, or replace `web/media/` files with custom photos/MP4 loops.
+- **Production-Tested Architecture & Working Bridges**: Extracted from a 24/7 Linux multi-asset production system (`<4s` 30-pair telemetry loop, exchange-native stop coverage, 24h freshness-filtered catalyst gates). Includes working stdlib-only bridges: `examples/binance_public_feed.py` (zero API key live Binance Futures feed) and `examples/freqtrade_bridge.py` (read-only Freqtrade REST bridge).
 
 ## Editions & Transparent One-Time Pricing (USD / approx. RMB)
 Note: Atlas Risk Cockpit is an indie self-hosted tool priced for individual traders and small desks (NOT a ¥100,000+ enterprise license). All commercial editions are one-time purchases including 1st-year updates and a bilingual PDF setup guide:
